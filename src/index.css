@@ -1,0 +1,665 @@
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────────────────────────
+   DESIGN TOKENS — Adapted from daddyyankee.com editorial system
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --swatch-cream: #ece8dc;
+  --swatch-cobalt: #2b5b9e;
+  --swatch-cobalt-deep: #244f8c;
+  --swatch-navy: #102e6a;
+  --swatch-crimson: #e22b23;
+  --swatch-chartreuse: #e8ee26;
+  --swatch-sand: #7b6850;
+  --swatch-ink: #111111;
+  --swatch-charcoal: #151517;
+
+  --font-display: 'Big Shoulders Display', 'Impact', sans-serif;
+  --font-body: 'Inter Tight', system-ui, -apple-system, sans-serif;
+  --font-accent: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease-curtain: cubic-bezier(0.9, 0, 0.1, 1);
+  --ease-editorial: cubic-bezier(0.7, 0, 0.3, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Semantic Light Mode (Default Warm Editorial Cream) */
+  --canvas: #ece8dc;
+  --surface: #f4f1e8;
+  --surface-card: #111111;
+  --surface-card-ink: #ece8dc;
+  --ink: #111111;
+  --ink-muted: rgba(17, 17, 17, 0.72);
+  --ink-navy: #102e6a;
+  --border-hairline: rgba(16, 46, 106, 0.22);
+  --chip-bg: #ece8dc;
+  --chip-ink: #111111;
+  --chip-hover-bg: #102e6a;
+  --chip-hover-ink: #e8ee26;
+  --nav-cream-scrim: rgba(236, 232, 220, 0.78);
+  --nav-cream-ink: #111111;
+  --badge-learning-bg: rgba(226, 43, 35, 0.08);
+  --badge-learning-ink: #c61f18;
+  --badge-learning-border: rgba(226, 43, 35, 0.55);
+}
+
+/* Semantic Dark Mode (Refined Deep Obsidian Editorial) */
+html[data-color-scheme='dark'] {
+  --canvas: #0b0d12;
+  --surface: #12161f;
+  --surface-card: #141925;
+  --surface-card-ink: #ece8dc;
+  --ink: #ece8dc;
+  --ink-muted: rgba(236, 232, 220, 0.72);
+  --ink-navy: #e8ee26;
+  --border-hairline: rgba(236, 232, 220, 0.16);
+  --chip-bg: #151a25;
+  --chip-ink: #ece8dc;
+  --chip-hover-bg: #e8ee26;
+  --chip-hover-ink: #0b0d12;
+  --nav-cream-scrim: rgba(11, 13, 18, 0.84);
+  --nav-cream-ink: #ece8dc;
+  --badge-learning-bg: rgba(232, 238, 38, 0.1);
+  --badge-learning-ink: #e8ee26;
+  --badge-learning-border: rgba(232, 238, 38, 0.55);
+}
+
+/* Utility bridge for smooth Light/Dark canvas transitions */
+.theme-canvas {
+  background-color: var(--canvas);
+  color: var(--ink);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.theme-surface {
+  background-color: var(--surface);
+  color: var(--ink);
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.theme-heading {
+  color: var(--ink-navy);
+  transition: color 0.35s ease;
+}
+
+.theme-muted {
+  color: var(--ink-muted);
+}
+
+.theme-border {
+  border-color: var(--border-hairline);
+}
+
+.theme-chip {
+  background-color: var(--chip-bg);
+  color: var(--chip-ink);
+  border-color: var(--border-hairline);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-chip:hover {
+  background-color: var(--chip-hover-bg);
+  color: var(--chip-hover-ink);
+  border-color: var(--chip-hover-bg);
+}
+
+.theme-chip-learning {
+  background-color: var(--badge-learning-bg);
+  color: var(--badge-learning-ink);
+  border: 1px dashed var(--badge-learning-border);
+}
+
+@keyframes status-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+.status-dot-pulse {
+  animation: status-pulse 2.1s ease-in-out infinite;
+}
+
+/* Swatch themes for seamless dynamic nav switching */
+[data-theme='blue'] {
+  --bg: var(--swatch-cobalt);
+  --fg: var(--swatch-cream);
+  --accent: var(--swatch-chartreuse);
+  --accent-alt: var(--swatch-crimson);
+}
+
+[data-theme='cream'] {
+  --bg: var(--swatch-cream);
+  --fg: var(--swatch-ink);
+  --accent: var(--swatch-navy);
+  --accent-alt: var(--swatch-crimson);
+}
+
+[data-theme='red'] {
+  --bg: var(--swatch-crimson);
+  --fg: var(--swatch-cream);
+  --accent: var(--swatch-chartreuse);
+  --accent-alt: var(--swatch-navy);
+}
+
+[data-theme='sand'] {
+  --bg: var(--swatch-sand);
+  --fg: var(--swatch-cream);
+  --accent: var(--swatch-chartreuse);
+  --accent-alt: var(--swatch-crimson);
+}
+
+/* ─── Base reset & Lenis integration ─── */
+html {
+  background-color: var(--swatch-cobalt);
+  color: var(--swatch-ink);
+  font-family: var(--font-body);
+  scroll-behavior: auto;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+html.preload-lock,
+body.preload-lock {
+  overflow: hidden !important;
+  height: 100dvh !important;
+  scrollbar-width: none;
+}
+
+html.preload-lock::-webkit-scrollbar,
+body.preload-lock::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+body {
+  margin: 0;
+  background-color: var(--swatch-cream);
+  overflow-x: clip;
+}
+
+::selection {
+  background-color: var(--swatch-chartreuse);
+  color: var(--swatch-navy);
+}
+
+/* Subtle editorial film grain overlay (non-blocking pointer-events) */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0.045;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 220px 220px;
+}
+
+/* ─── Typography scale matching reference optical trim ─── */
+.type-display {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.82;
+  letter-spacing: -0.025em;
+  word-spacing: 0.05em;
+  font-feature-settings: 'ss01' on, 'kern' on;
+}
+
+.type-display em {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
+.type-420 {
+  font-size: clamp(3.6rem, 16vw, 19rem);
+  line-height: 0.78;
+}
+
+.type-280 {
+  font-size: clamp(3rem, 11.4vw, 12.8rem);
+  line-height: 0.8;
+}
+
+.type-240 {
+  font-size: clamp(2.6rem, 9.2vw, 10rem);
+  line-height: 0.82;
+}
+
+.type-120 {
+  font-size: clamp(2.1rem, 5.6vw, 6rem);
+  line-height: 0.86;
+}
+
+.type-accent {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+
+.type-body {
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+}
+
+.type-nav {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.type-mono {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+}
+
+/* Optical box trim for razor-tight vertical stacking */
+.optical-trim {
+  display: flow-root;
+}
+.optical-trim::before {
+  content: '';
+  display: table;
+  margin-bottom: -0.08em;
+}
+.optical-trim::after {
+  content: '';
+  display: table;
+  margin-top: -0.06em;
+}
+
+/* ─── Masked Split Reveal Infrastructure ─── */
+.split-mask {
+  display: inline-block;
+  overflow: clip;
+  vertical-align: top;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.split-mask-line {
+  display: block;
+  overflow: clip;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.split-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ─── Preloader curtain & failsafe ─── */
+@keyframes preload-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.preload-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background-color: var(--swatch-cobalt);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  transition:
+    clip-path 1.05s var(--ease-curtain),
+    opacity 0.6s ease 0.45s;
+}
+
+.preload-gate.is-exiting {
+  clip-path: polygon(
+    0% 0%,
+    100% 0%,
+    100% 0%,
+    93% 4%,
+    84% 0%,
+    73% 5%,
+    62% 1%,
+    51% 6%,
+    38% 0%,
+    25% 5%,
+    12% 1%,
+    0% 4%
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ─── Full-screen Crimson Navigation Curtain ─── */
+.menu-curtain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100vw;
+  height: 100dvh;
+  z-index: 100;
+  pointer-events: none;
+  visibility: hidden;
+  transition: visibility 0s linear 0.95s;
+}
+
+.menu-curtain.is-open {
+  pointer-events: auto;
+  visibility: visible;
+  transition: visibility 0s linear 0s;
+}
+
+.menu-curtain-bg {
+  position: absolute;
+  inset: 0;
+  background-color: var(--swatch-crimson);
+  clip-path: polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%);
+  transition: clip-path 0.95s var(--ease-curtain);
+}
+
+.menu-curtain.is-open .menu-curtain-bg {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.menu-link-wrap {
+  overflow: clip;
+  display: block;
+}
+
+.menu-link-inner {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  transform: translateY(115%) rotate(5deg);
+  transform-origin: left bottom;
+  transition: transform 0.6s var(--ease-editorial);
+}
+
+.menu-curtain.is-open .menu-link-inner {
+  transform: translateY(0%) rotate(0deg);
+}
+
+/* ─── Sibling dimming via :has() (matching reference!) ─── */
+.hover-dim-group:has(.hover-dim-item:hover) .hover-dim-item:not(:hover) {
+  opacity: 0.45;
+}
+
+.hover-dim-item {
+  transition:
+    opacity 0.3s var(--ease-editorial),
+    transform 0.35s var(--ease-out-expo);
+}
+
+/* ─── Flanking-line bracket CTA button (— LABEL —) ─── */
+.bracket-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  background: transparent;
+  border: 0;
+  padding: 0.45rem 0.25rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  position: relative;
+  transition: opacity 0.25s ease, transform 0.3s var(--ease-out-expo);
+}
+
+.bracket-btn-line {
+  display: inline-block;
+  width: 2.2rem;
+  height: 1.5px;
+  background-color: currentColor;
+  transform-origin: center;
+  transition: transform 0.35s var(--ease-editorial), width 0.35s var(--ease-editorial);
+}
+
+.bracket-btn:hover .bracket-btn-line {
+  transform: scaleX(0.55);
+}
+
+.bracket-btn:hover {
+  letter-spacing: 0.18em;
+}
+
+/* ─── Hand-drawn double-stroke sketch photo frame ─── */
+.sketch-frame {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+}
+
+.sketch-frame-inner {
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+  background-color: var(--swatch-ink);
+  height: 100%;
+}
+
+.sketch-frame-border {
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  z-index: 3;
+  transition: transform 0.55s var(--ease-out-expo);
+}
+
+.sketch-frame:hover .sketch-frame-border {
+  transform: scale(1.012) rotate(-0.35deg);
+}
+
+.sketch-frame:hover .sketch-frame-img {
+  transform: scale(1.045);
+}
+
+.sketch-frame-img {
+  transition: transform 0.85s var(--ease-out-expo);
+  will-change: transform;
+}
+
+/* ─── Native <dialog> clip-path reveal modals ─── */
+dialog.editorial-dialog {
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: min(94vw, 980px);
+  width: 100%;
+  max-height: 90vh;
+  overflow: visible;
+  color: var(--swatch-cream);
+}
+
+dialog.editorial-dialog::backdrop {
+  background: rgba(10, 12, 18, 0.84);
+  animation: backdrop-fade-in 0.25s ease forwards;
+}
+
+dialog.editorial-dialog[open] .editorial-dialog-card {
+  animation: dialog-clip-reveal 0.65s var(--ease-out-expo) forwards;
+}
+
+@keyframes backdrop-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-clip-reveal {
+  from {
+    clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
+    transform: translateY(24px);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ─── Equalizer bar animation for persistent audio toggle ─── */
+@keyframes eq-bounce {
+  0%, 100% {
+    transform: scaleY(0.28);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  width: 2.5px;
+  height: 16px;
+  border-radius: 1px;
+  background-color: var(--swatch-cream);
+  transform-origin: center;
+  transform: scaleY(0.28);
+  transition: transform 0.25s ease;
+}
+
+.is-playing .eq-bar:nth-child(1) {
+  animation: eq-bounce 0.75s ease-in-out infinite 0s;
+}
+.is-playing .eq-bar:nth-child(2) {
+  animation: eq-bounce 0.55s ease-in-out infinite 0.14s;
+}
+.is-playing .eq-bar:nth-child(3) {
+  animation: eq-bounce 0.85s ease-in-out infinite 0.28s;
+}
+.is-playing .eq-bar:nth-child(4) {
+  animation: eq-bounce 0.62s ease-in-out infinite 0.08s;
+}
+
+/* ─── Digit reel for sticky inertial timeline year ─── */
+.digit-reel-window {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.04em;
+  line-height: 1.04em;
+  vertical-align: top;
+  contain: paint;
+}
+
+.digit-reel-strip {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+  transition: transform 0.68s var(--ease-out-expo);
+}
+
+.digit-reel-strip > span {
+  height: 1.04em;
+  line-height: 1.04em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ─── Stretched edge-to-edge wordmark ─── */
+.stretched-word {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 0.85;
+  text-transform: lowercase;
+}
+
+/* ─── Horizontal ticker marquee (subtle editorial touch) ─── */
+@keyframes marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Reduced Motion Failsafe ─── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ─── Print styling for Resume Modal ─── */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-resume,
+  #printable-resume * {
+    visibility: visible;
+  }
+  #printable-resume {
+    position: fixed;
+    inset: 0;
+    background: white !important;
+    color: #111 !important;
+    padding: 24px !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+}

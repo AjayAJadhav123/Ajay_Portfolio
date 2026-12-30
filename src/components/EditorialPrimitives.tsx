@@ -1,0 +1,276 @@
+import type { ReactNode } from 'react';
+import { ambientAudio } from '../utils/ambientAudio';
+
+/** Sharp angular geometric monogram SVG inspired by reference centered emblem */
+export function MonogramAJ({ className = 'w-9 h-9' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-label="AJ Monogram"
+    >
+      {/* Sharp inverted angular frame + overlapping A & J strokes */}
+      <path
+        d="M8 12L32 56L56 12"
+        stroke="currentColor"
+        strokeWidth="3.5"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
+      <path
+        d="M17 44L29 10L41 44"
+        stroke="currentColor"
+        strokeWidth="3.5"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
+      <path
+        d="M21 32H37"
+        stroke="currentColor"
+        strokeWidth="3.2"
+        strokeLinecap="square"
+      />
+      <path
+        d="M36 14H48V37C48 44 43 48 36 48C33 48 30.5 47 28.5 45"
+        stroke="currentColor"
+        strokeWidth="3.4"
+        strokeLinecap="square"
+        strokeLinejoin="miter"
+      />
+    </svg>
+  );
+}
+
+/** Reference signature flanking-line CTA:  — LABEL —  */
+export function BracketButton({
+  children,
+  onClick,
+  href,
+  className = '',
+  ariaLabel,
+  target,
+  rel,
+}: {
+  children: ReactNode;
+  onClick?: () => void;
+  href?: string;
+  className?: string;
+  ariaLabel?: string;
+  target?: string;
+  rel?: string;
+}) {
+  const handleEnter = () => ambientAudio.tick();
+
+  if (href) {
+    return (
+      <a
+        href={href}
+        target={target}
+        rel={rel}
+        aria-label={ariaLabel}
+        onMouseEnter={handleEnter}
+        onClick={onClick}
+        className={`bracket-btn ${className}`}
+      >
+        <span className="bracket-btn-line" aria-hidden="true" />
+        <span>{children}</span>
+        <span className="bracket-btn-line" aria-hidden="true" />
+      </a>
+    );
+  }
+
+  return (
+    <button
+      type="button"
+      aria-label={ariaLabel}
+      onMouseEnter={handleEnter}
+      onClick={onClick}
+      className={`bracket-btn ${className}`}
+    >
+      <span className="bracket-btn-line" aria-hidden="true" />
+      <span>{children}</span>
+      <span className="bracket-btn-line" aria-hidden="true" />
+    </button>
+  );
+}
+
+/** Double-layered wobbly hand-drawn border framing photos & cards */
+export function SketchFrame({
+  src,
+  alt,
+  aspect = 'aspect-[4/3]',
+  outerColor = '#E22B23',
+  innerColor = '#ECE8DC',
+  className = '',
+  imgClassName = '',
+  onClick,
+  parallaxData,
+  children,
+}: {
+  src?: string;
+  alt?: string;
+  aspect?: string;
+  outerColor?: string;
+  innerColor?: string;
+  className?: string;
+  imgClassName?: string;
+  onClick?: () => void;
+  parallaxData?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div
+      className={`sketch-frame group ${onClick ? 'cursor-pointer' : ''} ${className}`}
+      onClick={onClick}
+      onMouseEnter={() => {
+        if (onClick) ambientAudio.tick();
+      }}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={
+        onClick
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onClick();
+              }
+            }
+          : undefined
+      }
+    >
+      <div className={`sketch-frame-inner ${aspect} w-full`}>
+        {src ? (
+          <img
+            src={src}
+            alt={alt ?? ''}
+            loading="lazy"
+            data-parallax-img={parallaxData}
+            className={`sketch-frame-img w-full h-full object-cover ${imgClassName}`}
+          />
+        ) : (
+          children
+        )}
+      </div>
+
+      {/* Organic hand-drawn double border SVG */}
+      <svg
+        viewBox="0 0 400 300"
+        preserveAspectRatio="none"
+        className="sketch-frame-border w-[calc(100%+12px)] h-[calc(100%+12px)]"
+        aria-hidden="true"
+      >
+        <path
+          d="M5 6 C 95 2, 210 9, 394 4 C 397 85, 392 215, 396 294 C 285 298, 120 291, 6 296 C 2 200, 8 100, 5 6 Z"
+          fill="none"
+          stroke={outerColor}
+          strokeWidth="3.2"
+          vectorEffect="non-scaling-stroke"
+        />
+        <path
+          d="M11 11 C 120 14, 260 6, 389 12 C 386 110, 393 200, 388 289 C 270 286, 130 293, 12 288 C 14 190, 9 95, 11 11 Z"
+          fill="none"
+          stroke={innerColor}
+          strokeWidth="1.5"
+          strokeDasharray="18 2 60 2"
+          vectorEffect="non-scaling-stroke"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/** Organic torn-paper / ragged brush edge between tonal swatch bands */
+export function TornEdge({
+  topColor,
+  bottomColor,
+  flip = false,
+  className = '',
+}: {
+  topColor: string;
+  bottomColor: string;
+  flip?: boolean;
+  className?: string;
+}) {
+  return (
+    <div
+      className={`relative w-full h-14 md:h-20 lg:h-24 -my-px overflow-hidden leading-none pointer-events-none select-none ${className}`}
+      style={{ backgroundColor: topColor }}
+      aria-hidden="true"
+    >
+      <svg
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        className={`block w-full h-full ${flip ? 'scale-x-[-1]' : ''}`}
+      >
+        <path
+          d="M0,74 L28,62 L52,78 L86,58 L114,72 L149,54 L182,69 L215,50 L248,66 L284,48 L319,70 L356,55 L388,68 L426,44 L462,64 L498,52 L532,74 L568,49 L604,63 L641,42 L679,68 L718,56 L752,71 L790,46 L828,62 L866,48 L901,72 L939,52 L978,66 L1016,45 L1054,69 L1092,51 L1130,68 L1168,47 L1206,65 L1244,53 L1282,73 L1320,50 L1358,64 L1396,52 L1440,68 L1440,120 L0,120 Z"
+          fill={bottomColor}
+        />
+        <path
+          d="M0,84 L38,76 L72,88 L116,74 L162,85 L210,72 L258,86 L312,71 L368,87 L424,73 L482,84 L540,70 L598,86 L656,74 L714,89 L772,72 L830,85 L888,71 L946,87 L1004,74 L1062,86 L1120,73 L1178,88 L1236,75 L1294,85 L1352,72 L1440,82 L1440,120 L0,120 Z"
+          fill={bottomColor}
+          opacity="0.95"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/** Splits text into masked word spans for GSAP scroll-reveal choreography */
+export function SplitWords({
+  text,
+  className = '',
+  wordClassName = '',
+  trigger = 'scroll',
+}: {
+  text: string;
+  className?: string;
+  wordClassName?: string;
+  trigger?: 'scroll' | 'hero';
+}) {
+  const words = text.split(' ');
+  return (
+    <span className={className} data-split-group={trigger}>
+      {words.map((word, idx) => (
+        <span key={`${word}-${idx}`} className="split-mask mr-[0.14em] last:mr-0">
+          <span
+            className={`split-inner ${wordClassName}`}
+            data-split-item={trigger}
+          >
+            {word}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Splits text into masked character spans for wave/stagger reveals */
+export function SplitChars({
+  text,
+  className = '',
+  charClassName = '',
+  trigger = 'hero',
+}: {
+  text: string;
+  className?: string;
+  charClassName?: string;
+  trigger?: 'hero' | 'scroll' | 'footer';
+}) {
+  return (
+    <span className={className} aria-label={text}>
+      {text.split('').map((char, idx) => (
+        <span key={idx} className="split-mask" aria-hidden="true">
+          <span
+            className={`split-inner ${charClassName}`}
+            data-split-char={trigger}
+          >
+            {char === ' ' ? '\u00A0' : char}
+          </span>
+        </span>
+      ))}
+    </span>
+  );
+}

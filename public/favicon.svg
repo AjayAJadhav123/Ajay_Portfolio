@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" fill="#2B5B9E"/>
+  <path d="M9 13L32 54L55 13" stroke="#ECE8DC" stroke-width="4" stroke-linecap="square"/>
+  <path d="M18 42L29 12L40 42" stroke="#E8EE26" stroke-width="4" stroke-linecap="square"/>
+  <path d="M22 31H36" stroke="#E8EE26" stroke-width="3.6" stroke-linecap="square"/>
+  <path d="M36 15H47V36C47 42.5 42.5 46.5 36 46.5C33.2 46.5 30.8 45.6 29 44" stroke="#ECE8DC" stroke-width="3.8" stroke-linecap="square"/>
+</svg>
