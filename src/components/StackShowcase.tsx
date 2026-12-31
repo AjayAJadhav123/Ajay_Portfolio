@@ -46,7 +46,7 @@ export function StackShowcase() {
     <section
       id="skills"
       data-theme="cream"
-      className="relative theme-canvas px-5 md:px-10 lg:px-14 py-24 md:py-36 overflow-x-clip"
+      className="relative theme-canvas px-5 md:px-10 lg:px-14 pt-8 pb-16 md:pt-12 md:pb-24 overflow-x-clip"
     >
       <div className="max-w-[1440px] mx-auto">
         {/* Chapter eyebrow */}

@@ -66,7 +66,7 @@ export function StickyYearTimeline() {
       id="education"
       ref={containerRef}
       data-theme="cream"
-      className="relative theme-canvas px-5 md:px-10 lg:px-14 py-20 md:py-32"
+      className="relative theme-canvas px-5 md:px-10 lg:px-14 py-14 md:py-20"
     >
       {/* Top section marker */}
       <div className="max-w-[1440px] mx-auto mb-10 md:mb-16 flex flex-wrap items-end justify-between gap-2 border-b theme-border pb-4">

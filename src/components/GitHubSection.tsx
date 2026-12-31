@@ -40,7 +40,7 @@ export function GitHubSection() {
     <section
       id="github"
       data-theme="cream"
-      className="relative theme-canvas px-5 md:px-10 lg:px-14 py-20 md:py-28 border-t theme-border"
+      className="relative theme-canvas px-5 md:px-10 lg:px-14 py-14 md:py-20 border-t theme-border"
     >
       <div className="max-w-[1440px] mx-auto space-y-12">
         {/* Header */}

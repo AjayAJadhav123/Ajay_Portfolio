@@ -703,7 +703,7 @@ export default function App() {
           className="relative theme-canvas overflow-x-clip"
         >
           {/* Recruiter Summary + 4-Chapter Index */}
-          <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-14 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+          <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-14 pt-12 pb-10 md:pt-16 md:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             <div className="lg:col-span-7 space-y-6" data-reveal-block>
               <p className="type-accent text-2xl text-[#E22B23]">About Me</p>
               <p className="type-body text-xl md:text-2xl leading-[1.4]">
@@ -794,7 +794,7 @@ export default function App() {
         <section
           id="projects"
           data-theme="cream"
-          className="relative theme-canvas px-4 sm:px-6 md:px-10 lg:px-14 py-20 md:py-28 overflow-x-clip"
+          className="relative theme-canvas px-4 sm:px-6 md:px-10 lg:px-14 py-14 md:py-20 overflow-x-clip"
         >
           <div className="max-w-[1440px] mx-auto space-y-12 md:space-y-16">
             <div className="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-5">
@@ -1244,7 +1244,7 @@ export default function App() {
           <section
             id="architecture"
             data-theme="cream"
-            className="relative theme-canvas px-4 sm:px-6 md:px-10 lg:px-14 py-20 md:py-28 overflow-x-clip border-b theme-border"
+            className="relative theme-canvas px-4 sm:px-6 md:px-10 lg:px-14 py-14 md:py-20 overflow-x-clip border-b theme-border"
           >
             <div className="max-w-[1440px] mx-auto space-y-12">
               <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b theme-border pb-6">
