@@ -787,7 +787,7 @@ export default function App() {
           className="relative theme-canvas overflow-x-clip"
         >
           {/* Recruiter Summary + 4-Chapter Index */}
-          <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-14 pt-12 pb-10 md:pt-16 md:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+          <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-14 py-8 md:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
             <div className="lg:col-span-7 space-y-6" data-reveal-block>
               <p className="type-accent text-2xl text-[#E22B23]">About Me</p>
               <p className="type-body text-xl md:text-2xl leading-[1.4]">
@@ -844,7 +844,7 @@ export default function App() {
         {/* Full-bleed Parallax Interlude */}
         <section
           data-theme="blue"
-          className="relative w-full h-[54vh] md:h-[66vh] bg-[#2B5B9E] overflow-hidden"
+          className="relative w-full h-[38vh] md:h-[48vh] bg-[#2B5B9E] overflow-hidden"
         >
           <img
             data-fb-parallax
@@ -880,9 +880,9 @@ export default function App() {
         <section
           id="projects"
           data-theme="cream"
-          className="relative theme-canvas px-4 sm:px-6 md:px-10 lg:px-14 py-14 md:py-20 overflow-x-clip"
+          className="relative theme-canvas px-4 sm:px-6 md:px-10 lg:px-14 py-10 md:py-12 overflow-x-clip"
         >
-          <div className="max-w-[1440px] mx-auto space-y-12 md:space-y-16">
+          <div className="max-w-[1440px] mx-auto space-y-8 md:space-y-10">
             <div
               data-reveal-block
               className="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-5"
@@ -1035,10 +1035,10 @@ export default function App() {
           <section
             id="experience"
             data-theme="red"
-            className="relative bg-[#E22B23] text-[#ECE8DC] px-5 md:px-10 lg:px-14 py-20 md:py-28 overflow-x-clip"
+            className="relative bg-[#E22B23] text-[#ECE8DC] px-5 md:px-10 lg:px-14 py-10 md:py-14 overflow-x-clip"
           >
             <div className="max-w-[1440px] mx-auto">
-              <div className="grid grid-cols-12 gap-y-3 md:gap-y-4 items-end mb-14 md:mb-20 select-none">
+              <div className="grid grid-cols-12 gap-y-3 md:gap-y-4 items-end mb-8 md:mb-10 select-none">
                 <div className="col-span-12 md:col-span-8">
                   <span className="type-mono text-xs uppercase text-[#ECE8DC]/85 block mb-5 md:mb-7">
                     04 · Career &amp; Experience
@@ -1240,12 +1240,12 @@ export default function App() {
           <section
             id="honors"
             data-theme="red"
-            className="relative bg-[#E22B23] text-[#ECE8DC] px-4 sm:px-6 md:px-10 lg:px-14 pb-24 pt-12 border-t border-[#ECE8DC]/20 overflow-x-clip"
+            className="relative bg-[#E22B23] text-[#ECE8DC] px-4 sm:px-6 md:px-10 lg:px-14 py-10 md:py-12 border-t border-[#ECE8DC]/20 overflow-x-clip"
           >
             <div className="max-w-[1440px] mx-auto">
               <div
                 data-reveal-block
-                className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16"
+                className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8 md:mb-10"
               >
                 <div>
                   <p className="type-accent text-2xl text-[#ECE8DC]">
@@ -1331,9 +1331,9 @@ export default function App() {
           <section
             id="architecture"
             data-theme="cream"
-            className="relative theme-canvas px-4 sm:px-6 md:px-10 lg:px-14 py-14 md:py-20 overflow-x-clip border-b theme-border"
+            className="relative theme-canvas px-4 sm:px-6 md:px-10 lg:px-14 py-10 md:py-12 overflow-x-clip border-b theme-border"
           >
-            <div className="max-w-[1440px] mx-auto space-y-12">
+            <div className="max-w-[1440px] mx-auto space-y-8">
               <div
                 data-reveal-block
                 className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b theme-border pb-6"
@@ -1502,7 +1502,7 @@ export default function App() {
         <section
           id="contact"
           data-theme="blue"
-          className="relative bg-[#2B5B9E] text-[#ECE8DC] px-5 md:px-10 lg:px-14 py-20 md:py-28 overflow-x-clip"
+          className="relative bg-[#2B5B9E] text-[#ECE8DC] px-5 md:px-10 lg:px-14 py-12 md:py-16 overflow-x-clip"
         >
           <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Heading + Direct Channels */}
@@ -1714,7 +1714,7 @@ export default function App() {
         data-theme="sand"
         className="relative w-full bg-[#7B6850] text-[#ECE8DC] overflow-hidden"
       >
-        <div className="relative w-full min-h-[54vh] md:min-h-[66vh] flex flex-col justify-between pt-20 md:pt-28 pb-10 px-5 md:px-10 lg:px-14">
+        <div className="relative w-full min-h-[46vh] md:min-h-[54vh] flex flex-col justify-between pt-12 md:pt-16 pb-8 px-5 md:px-10 lg:px-14">
           <div className="absolute inset-0 z-0">
             <img
               src="/images/footer-horizon.webp"
@@ -1767,7 +1767,7 @@ export default function App() {
             </div>
           </div>
 
-          <div data-reveal-block className="relative z-10 max-w-[1440px] w-full mx-auto pt-20 md:pt-28">
+          <div data-reveal-block className="relative z-10 max-w-[1440px] w-full mx-auto pt-10 md:pt-14">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end pb-10 border-b border-[#ECE8DC]/30">
               <div className="md:col-span-3 flex items-center gap-4">
                 <button

@@ -46,11 +46,11 @@ export function StackShowcase() {
     <section
       id="skills"
       data-theme="cream"
-      className="relative theme-canvas px-5 md:px-10 lg:px-14 pt-8 pb-16 md:pt-12 md:pb-24 overflow-x-clip"
+      className="relative theme-canvas px-5 md:px-10 lg:px-14 pt-6 pb-10 md:pt-8 md:pb-12 overflow-x-clip"
     >
       <div className="max-w-[1440px] mx-auto">
         {/* Chapter eyebrow */}
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-4 mb-10 md:mb-14">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-4 mb-6 md:mb-8">
           <span className="type-accent text-xl md:text-2xl text-[#E22B23]">
             02 · Technical Skills
           </span>
@@ -60,7 +60,7 @@ export function StackShowcase() {
         </div>
 
         {/* Iconic stretched typographic centerpiece */}
-        <div className="text-center select-none mb-16 md:mb-24" aria-label="Full Stack Engineering">
+        <div className="text-center select-none mb-8 md:mb-12" aria-label="Full Stack Engineering">
           <div
             data-parallax-speed="22"
             className="type-display type-420 theme-heading optical-trim"

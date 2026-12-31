@@ -66,10 +66,10 @@ export function StickyYearTimeline() {
       id="education"
       ref={containerRef}
       data-theme="cream"
-      className="relative theme-canvas px-5 md:px-10 lg:px-14 py-14 md:py-20"
+      className="relative theme-canvas px-5 md:px-10 lg:px-14 py-10 md:py-12"
     >
       {/* Top section marker */}
-      <div className="max-w-[1440px] mx-auto mb-10 md:mb-16 flex flex-wrap items-end justify-between gap-2 border-b theme-border pb-4">
+      <div className="max-w-[1440px] mx-auto mb-6 md:mb-10 flex flex-wrap items-end justify-between gap-2 border-b theme-border pb-4">
         <span className="type-accent text-xl md:text-2xl text-[#E22B23]">
           Education &amp; Growth Timeline
         </span>
@@ -79,7 +79,7 @@ export function StickyYearTimeline() {
       </div>
 
       {/* Education Summary Strip */}
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-16">
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-10">
         {EDUCATION.map((ed) => (
           <div
             key={ed.degree}
@@ -148,7 +148,7 @@ export function StickyYearTimeline() {
                 key={entry.yearLabel}
                 data-tl-item
                 data-tl-year={entry.yearValue}
-                className="relative min-w-0 pl-5 sm:pl-6 md:pl-10 pb-14 md:pb-20 last:pb-4 border-l theme-border"
+                className="relative min-w-0 pl-5 sm:pl-6 md:pl-10 pb-8 md:pb-12 last:pb-4 border-l theme-border"
               >
                 <span
                   className="absolute -left-[5px] top-2 w-[9px] h-[9px] transition-all duration-300"

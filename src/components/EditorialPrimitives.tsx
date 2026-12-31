@@ -231,7 +231,7 @@ export function TornEdge({
 }) {
   return (
     <div
-      className={`relative w-full h-14 md:h-20 lg:h-24 -my-px overflow-hidden leading-none pointer-events-none select-none ${className}`}
+      className={`relative w-full h-10 md:h-14 lg:h-16 -my-px overflow-hidden leading-none pointer-events-none select-none ${className}`}
       style={{ backgroundColor: topColor }}
       aria-hidden="true"
     >

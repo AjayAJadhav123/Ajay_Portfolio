@@ -40,9 +40,9 @@ export function GitHubSection() {
     <section
       id="github"
       data-theme="cream"
-      className="relative theme-canvas px-5 md:px-10 lg:px-14 py-14 md:py-20 border-t theme-border"
+      className="relative theme-canvas px-5 md:px-10 lg:px-14 py-10 md:py-12 border-t theme-border"
     >
-      <div className="max-w-[1440px] mx-auto space-y-12">
+      <div className="max-w-[1440px] mx-auto space-y-8">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
@@ -135,19 +135,6 @@ export function GitHubSection() {
             </article>
           ))}
         </div>
-
-        <p className="type-mono text-[0.68rem] theme-muted">
-          * Live public repository count fetched directly from the GitHub REST API for{' '}
-          <a
-            href={GITHUB_VERIFIED.profileUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="underline underline-offset-4 hover:text-[#E22B23]"
-          >
-            github.com/{GITHUB_VERIFIED.username}
-          </a>{' '}
-          (joined {GITHUB_VERIFIED.joined}). No simulated contribution graphs are displayed.
-        </p>
       </div>
     </section>
   );
