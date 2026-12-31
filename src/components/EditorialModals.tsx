@@ -25,6 +25,7 @@ import {
 } from '../data/portfolio';
 import { BracketButton } from './EditorialPrimitives';
 import { ambientAudio } from '../utils/ambientAudio';
+import { trackEvent } from '../utils/analytics';
 
 function useDialogSync(isOpen: boolean, onClose: () => void) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -181,6 +182,12 @@ export function CaseStudyDialog({
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() =>
+                    trackEvent('project_live_demo_click', {
+                      project_id: project.id,
+                      project_name: project.fullTitle,
+                    })
+                  }
                   className="inline-flex items-center gap-2 bg-[#E8EE26] text-[#111111] px-5 py-2.5 type-nav font-bold hover:bg-[#ECE8DC] transition-colors"
                 >
                   LIVE DEMO <ExternalLink className="w-4 h-4" />
@@ -212,6 +219,12 @@ export function CaseStudyDialog({
                 href={project.repoUrl}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() =>
+                  trackEvent('project_github_click', {
+                    project_id: project.id,
+                    project_name: project.fullTitle,
+                  })
+                }
                 className="inline-flex items-center gap-2 border border-[#ECE8DC]/35 text-[#ECE8DC] px-4 py-2.5 type-nav hover:border-[#E8EE26] hover:text-[#E8EE26] transition-colors"
               >
                 <Github className="w-4 h-4" /> GITHUB REPO
@@ -266,6 +279,7 @@ export function ContactDialog({
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     ambientAudio.tick();
+    trackEvent('contact_form_submit', { source: 'contact_modal' });
     const mailSubject = encodeURIComponent(
       subject.trim() || `Portfolio Inquiry from ${name}`
     );

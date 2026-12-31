@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { ArrowUpRight, ExternalLink, Github, GitBranch } from 'lucide-react';
 import { GITHUB_VERIFIED } from '../data/portfolio';
 import { BracketButton } from './EditorialPrimitives';
+import { trackEvent } from '../utils/analytics';
 
 interface LiveProfileStats {
   public_repos: number;
@@ -71,6 +72,7 @@ export function GitHubSection() {
               href={GITHUB_VERIFIED.profileUrl}
               target="_blank"
               rel="noreferrer"
+              onClick={() => trackEvent('github_profile_click', { source: 'github_section' })}
               className="theme-heading hover:text-[#E22B23]"
             >
               VISIT GITHUB
@@ -117,6 +119,7 @@ export function GitHubSection() {
                   href={repo.url}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackEvent('project_github_click', { project_name: repo.name })}
                   className="inline-flex items-center gap-1.5 theme-heading hover:text-[#E22B23] transition-colors"
                 >
                   <Github className="w-3.5 h-3.5" /> Source Code
@@ -126,6 +129,7 @@ export function GitHubSection() {
                     href={repo.liveUrl}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() => trackEvent('project_live_demo_click', { project_name: repo.name })}
                     className="inline-flex items-center gap-1 text-[#E22B23] hover:underline underline-offset-4"
                   >
                     Live <ExternalLink className="w-3 h-3" />

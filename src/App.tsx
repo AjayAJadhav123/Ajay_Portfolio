@@ -55,6 +55,7 @@ import { StackShowcase } from './components/StackShowcase';
 import { GitHubSection } from './components/GitHubSection';
 import { PersistentAudioButton } from './components/PersistentAudioButton';
 import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
+import { AnalyticsConsentBanner } from './components/AnalyticsConsentBanner';
 import { EditorialChrome } from './components/EditorialChrome';
 import {
   CaseStudyDialog,
@@ -62,6 +63,7 @@ import {
   ResumeDialog,
 } from './components/EditorialModals';
 import { ambientAudio } from './utils/ambientAudio';
+import { initAnalytics, trackEvent } from './utils/analytics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -85,6 +87,12 @@ function ProjectActionBar({
           href={project.liveUrl}
           target="_blank"
           rel="noreferrer"
+          onClick={() =>
+            trackEvent('project_live_demo_click', {
+              project_id: project.id,
+              project_name: project.fullTitle,
+            })
+          }
           className="inline-flex items-center justify-center gap-1.5 bg-[#E22B23] text-[#ECE8DC] px-4 py-2.5 min-h-[42px] type-nav hover:bg-[#102E6A] transition-colors"
         >
           LIVE DEMO <ExternalLink className="w-3.5 h-3.5" />
@@ -110,6 +118,12 @@ function ProjectActionBar({
         href={project.repoUrl}
         target="_blank"
         rel="noreferrer"
+        onClick={() =>
+          trackEvent('project_github_click', {
+            project_id: project.id,
+            project_name: project.fullTitle,
+          })
+        }
         className={`inline-flex items-center justify-center gap-1.5 border px-3.5 py-2.5 min-h-[42px] type-nav transition-colors ${secondaryCls}`}
       >
         <Github className="w-3.5 h-3.5" /> GITHUB
@@ -199,6 +213,7 @@ export default function App() {
 
   const handleResumeAction = useCallback(() => {
     ambientAudio.tick();
+    trackEvent('resume_download', { source: 'portfolio' });
     if (PROFILE.resumePdfUrl) {
       const a = document.createElement('a');
       a.href = PROFILE.resumePdfUrl;
@@ -223,6 +238,7 @@ export default function App() {
   const handleInlineContactSubmit = (e: FormEvent) => {
     e.preventDefault();
     ambientAudio.tick();
+    trackEvent('contact_form_submit', { source: 'inline_contact' });
     const subject = encodeURIComponent(
       formSubject.trim() || `Portfolio Inquiry from ${formName}`
     );
@@ -528,6 +544,45 @@ export default function App() {
     };
   }, [entered]);
 
+  /* Privacy-first Section Engagement & Analytics Initialization */
+  useEffect(() => {
+    initAnalytics();
+    if (!entered || typeof IntersectionObserver === 'undefined') return;
+
+    const tracked = new Set<string>();
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const id = entry.target.getAttribute('id');
+          if (entry.isIntersecting && id && !tracked.has(id)) {
+            tracked.add(id);
+            trackEvent('section_engagement', { section_id: id });
+            sectionObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.35 }
+    );
+
+    const ids = [
+      'about',
+      'skills',
+      'projects',
+      'experience',
+      'honors',
+      'architecture',
+      'education',
+      'github',
+      'contact',
+    ];
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) sectionObserver.observe(el);
+    });
+
+    return () => sectionObserver.disconnect();
+  }, [entered]);
+
   const creamTearHex = colorScheme === 'dark' ? '#0B0D12' : '#ECE8DC';
 
   return (
@@ -547,6 +602,7 @@ export default function App() {
 
       <PersistentAudioButton />
       <FloatingWhatsAppButton />
+      <AnalyticsConsentBanner />
 
       <main className="relative w-full">
         {/* ═══════════════════════════════════════════════════════════
@@ -666,6 +722,7 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => ambientAudio.tick()}
+                  onClick={() => trackEvent('whatsapp_click', { source: 'hero' })}
                   aria-label="Chat with me on WhatsApp"
                   title="Chat with me on WhatsApp"
                   className="group inline-flex items-center justify-center gap-2 bg-[#25D366] text-[#FFFFFF] px-6 py-3.5 min-h-[46px] type-nav font-bold hover:bg-[#1EBE57] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_10px_28px_rgba(37,211,102,0.28)]"
@@ -684,6 +741,7 @@ export default function App() {
                   href={PROFILE.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('github_profile_click', { source: 'hero' })}
                   className="inline-flex items-center gap-2 min-h-[40px] text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-all duration-200 hover:-translate-y-0.5"
                 >
                   <Github className="w-4 h-4" /> GitHub
@@ -693,6 +751,7 @@ export default function App() {
                   href={PROFILE.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('linkedin_click', { source: 'hero' })}
                   className="inline-flex items-center gap-2 min-h-[40px] text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-all duration-200 hover:-translate-y-0.5"
                 >
                   <Linkedin className="w-4 h-4" /> LinkedIn
@@ -702,6 +761,7 @@ export default function App() {
                   href={PROFILE.links.leetcode}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('leetcode_click', { source: 'hero' })}
                   className="inline-flex items-center gap-2 min-h-[40px] text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-all duration-200 hover:-translate-y-0.5"
                 >
                   <LeetCodeIcon className="w-4 h-4 text-[#E8EE26]" /> LeetCode
@@ -1527,6 +1587,7 @@ export default function App() {
                     <Mail className="w-5 h-5 text-[#E8EE26] shrink-0" />
                     <a
                       href={`mailto:${PROFILE.email}`}
+                      onClick={() => trackEvent('email_click', { source: 'contact' })}
                       className="break-all sm:truncate text-xs sm:text-sm md:text-base hover:text-[#E8EE26] transition-colors"
                     >
                       {PROFILE.email}
@@ -1534,7 +1595,10 @@ export default function App() {
                   </div>
                   <button
                     type="button"
-                    onClick={handleCopyEmail}
+                    onClick={() => {
+                      trackEvent('email_click', { source: 'contact_copy' });
+                      handleCopyEmail();
+                    }}
                     aria-label="Copy email address"
                     className="inline-flex items-center gap-1 type-mono text-[0.65rem] uppercase px-2.5 py-1 border border-[#ECE8DC]/35 hover:bg-[#E8EE26] hover:text-[#111111] transition-colors cursor-pointer shrink-0"
                   >
@@ -1545,6 +1609,7 @@ export default function App() {
 
                 <a
                   href={PROFILE.phoneHref}
+                  onClick={() => trackEvent('phone_click', { source: 'contact' })}
                   className="border border-[#ECE8DC]/30 bg-[#102E6A]/45 p-4 flex items-center gap-3 hover:border-[#E8EE26] transition-colors"
                 >
                   <Phone className="w-5 h-5 text-[#E8EE26] shrink-0" />
@@ -1556,6 +1621,7 @@ export default function App() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onMouseEnter={() => ambientAudio.tick()}
+                  onClick={() => trackEvent('whatsapp_click', { source: 'contact' })}
                   aria-label="Chat with me on WhatsApp"
                   title="Chat with me on WhatsApp"
                   className="group border border-[#25D366]/80 bg-[#25D366] text-[#FFFFFF] p-4 flex items-center justify-between gap-3 hover:bg-[#1EBE57] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99] shadow-[0_12px_30px_rgba(37,211,102,0.28)]"
@@ -1581,6 +1647,7 @@ export default function App() {
                   href={PROFILE.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('github_profile_click', { source: 'contact' })}
                   className="inline-flex items-center gap-2 border border-[#ECE8DC]/45 px-4 py-2 type-nav hover:bg-[#E8EE26] hover:text-[#111111] hover:border-[#E8EE26] transition-colors"
                 >
                   <Github className="w-4 h-4" /> GitHub
@@ -1590,6 +1657,7 @@ export default function App() {
                   href={PROFILE.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('linkedin_click', { source: 'contact' })}
                   className="inline-flex items-center gap-2 border border-[#ECE8DC]/45 px-4 py-2 type-nav hover:bg-[#E8EE26] hover:text-[#111111] hover:border-[#E8EE26] transition-colors"
                 >
                   <Linkedin className="w-4 h-4" /> LinkedIn
@@ -1599,6 +1667,7 @@ export default function App() {
                   href={PROFILE.links.leetcode}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackEvent('leetcode_click', { source: 'contact' })}
                   className="inline-flex items-center gap-2 border border-[#ECE8DC]/45 px-4 py-2 type-nav hover:bg-[#E8EE26] hover:text-[#111111] hover:border-[#E8EE26] transition-colors"
                 >
                   <LeetCodeIcon className="w-4 h-4" /> LeetCode

@@ -13,6 +13,7 @@ import {
 import { PROFILE, type ColorScheme, type ThemeMode } from '../data/portfolio';
 import { LeetCodeIcon, MonogramAJ } from './EditorialPrimitives';
 import { ambientAudio } from '../utils/ambientAudio';
+import { trackEvent } from '../utils/analytics';
 
 interface NavigationProps {
   theme: ThemeMode;
@@ -282,6 +283,7 @@ export function Navigation({
                 href={PROFILE.links.github}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('github_profile_click', { source: 'menu' })}
                 className="inline-flex items-center gap-1.5 hover:text-[#E8EE26] transition-colors"
               >
                 <Github className="w-4 h-4" /> GitHub
@@ -290,6 +292,7 @@ export function Navigation({
                 href={PROFILE.links.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('linkedin_click', { source: 'menu' })}
                 className="inline-flex items-center gap-1.5 hover:text-[#E8EE26] transition-colors"
               >
                 <Linkedin className="w-4 h-4" /> LinkedIn
@@ -298,6 +301,7 @@ export function Navigation({
                 href={PROFILE.links.leetcode}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => trackEvent('leetcode_click', { source: 'menu' })}
                 className="inline-flex items-center gap-1.5 hover:text-[#E8EE26] transition-colors"
               >
                 <LeetCodeIcon className="w-4 h-4" /> LeetCode
