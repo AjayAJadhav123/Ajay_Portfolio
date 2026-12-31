@@ -721,21 +721,6 @@ export default function App() {
                   </li>
                 ))}
               </ul>
-
-              <div className="pt-3 flex flex-wrap gap-6">
-                <BracketButton
-                  onClick={handleResumeAction}
-                  className="theme-heading hover:text-[#E22B23]"
-                >
-                  VIEW / PRINT RESUME
-                </BracketButton>
-                <BracketButton
-                  onClick={() => openContact('')}
-                  className="text-[#E22B23] hover:opacity-80"
-                >
-                  CONTACT ME
-                </BracketButton>
-              </div>
             </div>
 
             <div className="lg:col-span-5 flex flex-col divide-y theme-border border-y hover-dim-group">
