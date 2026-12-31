@@ -625,58 +625,66 @@ export default function App() {
               </div>
             </div>
 
-            {/* Right Architectural Focus Card with Portrait inside Orbital Ring */}
+            {/* Right Full-Card Editorial Portrait Frame */}
             <div
               className="hero-reveal lg:col-span-4 flex justify-center lg:justify-end"
               style={{ ['--reveal-delay' as string]: '220ms' }}
             >
-              <div className="relative w-full max-w-[440px] rounded-2xl border border-[#ECE8DC]/20 bg-[#0B1938]/70 backdrop-blur-md p-6 sm:p-8 overflow-hidden shadow-[0_24px_60px_rgba(7,16,38,0.45)] group hover:border-[#E8EE26]/60 transition-colors duration-300">
-                {/* Decorative corner ticks */}
-                <span className="absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-[#E8EE26]/70" />
-                <span className="absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-[#E8EE26]/70" />
-                <span className="absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-[#E22B23]/80" />
-                <span className="absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-[#E22B23]/80" />
+              <div className="relative w-full max-w-[380px] sm:max-w-[420px] aspect-[4/5] rounded-2xl border-2 border-[#E8EE26]/80 bg-[#0B1938] overflow-hidden shadow-[0_24px_60px_rgba(7,16,38,0.5)] group hover:border-[#E8EE26] transition-colors duration-300">
+                <img
+                  src="/images/ajay-portrait.webp"
+                  width={900}
+                  height={900}
+                  alt="Ajay Jadhav — Full Stack Developer with AI"
+                  className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
 
-                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#ECE8DC]/15 type-mono text-[0.65rem] uppercase text-[#ECE8DC]/75">
-                  <span>Architecture · Focus</span>
+                {/* Top gradient & subtle metadata strip */}
+                <div
+                  className="pointer-events-none absolute inset-x-0 top-0 h-20"
+                  style={{
+                    background:
+                      'linear-gradient(to bottom, rgba(11,25,56,0.68) 0%, rgba(11,25,56,0) 100%)',
+                  }}
+                />
+                <div className="pointer-events-none absolute top-4 left-4 right-4 flex items-center justify-between type-mono text-[0.62rem] uppercase text-[#ECE8DC]/90">
+                  <span>Full Stack + AI</span>
                   <span className="text-[#E8EE26]">2026 / 2027</span>
                 </div>
 
-                {/* Centered animated orbital rings + circular portrait */}
-                <div className="relative my-6 sm:my-7 flex items-center justify-center h-44 sm:h-52">
-                  <div className="hero-ring-spin absolute w-44 h-44 sm:w-52 sm:h-52 rounded-full border border-dashed border-[#E8EE26]/45" />
-                  <div className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-[#ECE8DC]/25" />
-                  <div className="relative z-10 w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-2 border-[#E8EE26] shadow-[0_0_32px_rgba(232,238,38,0.22)] bg-[#102E6A] transition-transform duration-500 group-hover:scale-105">
-                    <img
-                      src="/images/ajay-portrait.webp"
-                      width={900}
-                      height={900}
-                      alt="Ajay Jadhav — Full Stack Developer with AI"
-                      className="w-full h-full object-cover object-top"
-                    />
-                  </div>
-                </div>
+                {/* Decorative corner ticks */}
+                <span className="pointer-events-none absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-[#E8EE26]/80" />
+                <span className="pointer-events-none absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-[#E8EE26]/80" />
+                <span className="pointer-events-none absolute bottom-2.5 left-2.5 w-3 h-3 border-b-2 border-l-2 border-[#E22B23]" />
+                <span className="pointer-events-none absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-[#E22B23]" />
 
-                {/* Core Domains Grid */}
-                <div className="grid grid-cols-2 gap-2.5 pt-2">
-                  {[
-                    { label: 'MERN Stack', sub: 'React · Node · MongoDB' },
-                    { label: 'Python & AI', sub: 'Django · FastAPI · LLMs' },
-                    { label: 'Real-Time', sub: 'WebRTC · Socket.IO' },
-                    { label: 'Cloud & APIs', sub: 'REST · Webhooks · Vercel' },
-                  ].map((item) => (
-                    <div
-                      key={item.label}
-                      className="rounded-lg border border-[#ECE8DC]/15 bg-[#102E6A]/45 p-3 hover:border-[#E8EE26]/50 transition-colors"
-                    >
-                      <p className="type-mono text-[0.68rem] text-[#E8EE26] font-medium uppercase">
-                        {item.label}
-                      </p>
-                      <p className="type-body text-[0.72rem] text-[#ECE8DC]/75 mt-0.5">
-                        {item.sub}
-                      </p>
-                    </div>
-                  ))}
+                {/* Bottom vignette with crisp name & stack strip */}
+                <div
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-32"
+                  style={{
+                    background:
+                      'linear-gradient(to top, rgba(11,25,56,0.92) 0%, rgba(11,25,56,0.45) 55%, rgba(11,25,56,0) 100%)',
+                  }}
+                />
+                <div className="absolute bottom-4 left-4 right-4 space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="type-display text-2xl sm:text-3xl text-[#ECE8DC] leading-none">
+                      {PROFILE.fullName}
+                    </span>
+                    <span className="type-mono text-[0.65rem] text-[#E8EE26] uppercase">
+                      CGPA {PROFILE.cgpa}
+                    </span>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {['MERN Stack', 'Python & Django', 'Generative AI'].map((tag) => (
+                      <span
+                        key={tag}
+                        className="type-mono text-[0.58rem] uppercase px-2 py-0.5 rounded border border-[#ECE8DC]/25 bg-[#0B1938]/75 text-[#ECE8DC]/90"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
