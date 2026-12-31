@@ -25,7 +25,6 @@ import {
   Send,
   Server,
   Trophy,
-  Wallet,
 } from 'lucide-react';
 import {
   CERTIFICATIONS,
@@ -48,12 +47,14 @@ import {
   SplitChars,
   SplitWords,
   TornEdge,
+  WhatsAppIcon,
 } from './components/EditorialPrimitives';
 import { StickyYearTimeline } from './components/StickyYearTimeline';
 import { SeatLockWidget } from './components/SeatLockWidget';
 import { StackShowcase } from './components/StackShowcase';
 import { GitHubSection } from './components/GitHubSection';
 import { PersistentAudioButton } from './components/PersistentAudioButton';
+import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
 import { EditorialChrome } from './components/EditorialChrome';
 import {
   CaseStudyDialog,
@@ -545,6 +546,7 @@ export default function App() {
       />
 
       <PersistentAudioButton />
+      <FloatingWhatsAppButton />
 
       <main className="relative w-full">
         {/* ═══════════════════════════════════════════════════════════
@@ -659,6 +661,18 @@ export default function App() {
                 >
                   <Mail className="w-4 h-4" /> CONTACT ME
                 </button>
+                <a
+                  href={PROFILE.links.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={() => ambientAudio.tick()}
+                  aria-label="Chat with me on WhatsApp"
+                  title="Chat with me on WhatsApp"
+                  className="group inline-flex items-center justify-center gap-2 bg-[#25D366] text-[#FFFFFF] px-6 py-3.5 min-h-[46px] type-nav font-bold hover:bg-[#1EBE57] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.98] shadow-[0_10px_28px_rgba(37,211,102,0.28)]"
+                >
+                  <WhatsAppIcon className="w-4 h-4 transition-transform duration-300 group-hover:scale-110" />
+                  WHATSAPP ME
+                </a>
               </div>
 
               {/* Social Links: GitHub, LinkedIn & LeetCode */}
@@ -1092,20 +1106,12 @@ export default function App() {
                         {CURRENT_INTERNSHIP.duration} (Ongoing)
                       </p>
                     </div>
-                    <div className="border border-[#ECE8DC]/15 rounded-lg p-3 bg-[#181B22]">
+                    <div className="sm:col-span-2 border border-[#ECE8DC]/15 rounded-lg p-3 bg-[#181B22]">
                       <p className="flex items-center gap-1.5 type-mono text-[0.62rem] uppercase text-[#E8EE26]">
                         <MapPin className="w-3.5 h-3.5" /> Location
                       </p>
                       <p className="type-body text-sm font-semibold mt-0.5">
                         {CURRENT_INTERNSHIP.location}
-                      </p>
-                    </div>
-                    <div className="border border-[#ECE8DC]/15 rounded-lg p-3 bg-[#181B22]">
-                      <p className="flex items-center gap-1.5 type-mono text-[0.62rem] uppercase text-[#E8EE26]">
-                        <Wallet className="w-3.5 h-3.5" /> Stipend
-                      </p>
-                      <p className="type-body text-xs sm:text-sm font-semibold mt-0.5">
-                        {CURRENT_INTERNSHIP.stipend}
                       </p>
                     </div>
                   </div>
@@ -1543,6 +1549,24 @@ export default function App() {
                 >
                   <Phone className="w-5 h-5 text-[#E8EE26] shrink-0" />
                   <span className="text-sm md:text-base">{PROFILE.phone}</span>
+                </a>
+
+                <a
+                  href={PROFILE.links.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onMouseEnter={() => ambientAudio.tick()}
+                  aria-label="Chat with me on WhatsApp"
+                  title="Chat with me on WhatsApp"
+                  className="group border border-[#25D366]/80 bg-[#25D366] text-[#FFFFFF] p-4 flex items-center justify-between gap-3 hover:bg-[#1EBE57] transition-all duration-300 hover:-translate-y-0.5 active:scale-[0.99] shadow-[0_12px_30px_rgba(37,211,102,0.28)]"
+                >
+                  <span className="flex items-center gap-3 min-w-0">
+                    <WhatsAppIcon className="w-5 h-5 shrink-0 transition-transform duration-300 group-hover:scale-110" />
+                    <span className="type-nav font-bold tracking-wider">WHATSAPP ME</span>
+                  </span>
+                  <span className="type-mono text-[0.62rem] uppercase text-white/90 shrink-0">
+                    Direct HR Chat ↗
+                  </span>
                 </a>
 
                 <div className="flex items-center gap-3 type-mono text-xs text-[#ECE8DC]/80 pt-1">

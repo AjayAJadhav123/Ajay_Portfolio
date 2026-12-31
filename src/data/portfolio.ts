@@ -113,6 +113,8 @@ export const PROFILE = {
     github: 'https://github.com/AjayAJadhav123',
     linkedin: 'https://www.linkedin.com/in/ajay-jadhav-287297333',
     leetcode: 'https://leetcode.com/u/ajayjadhav0/',
+    whatsapp:
+      'https://wa.me/918767579556?text=Hello%20Ajay%2C%20I%20visited%20your%20portfolio%20and%20would%20like%20to%20connect%20with%20you%20regarding%20a%20job%2Finternship%20opportunity.%20Please%20let%20me%20know%20when%20you%20are%20available%20to%20discuss%20further.',
     instagram: 'https://www.instagram.com/ajay_jadhav_patil_96k',
   },
 } as const;
