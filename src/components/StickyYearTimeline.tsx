@@ -79,22 +79,22 @@ export function StickyYearTimeline() {
       </div>
 
       {/* Education Summary Strip */}
-      <div className="max-w-[1440px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 mb-16">
+      <div className="max-w-[1440px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-16">
         {EDUCATION.map((ed) => (
           <div
             key={ed.degree}
-            className="border theme-border p-5 md:p-6 theme-surface flex flex-col justify-between gap-4"
+            className="min-w-0 border theme-border p-5 md:p-6 theme-surface flex flex-col justify-between gap-4"
           >
-            <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-wrap items-start justify-between gap-2">
               <span className="type-mono text-[0.68rem] uppercase text-[#E22B23]">
                 {ed.period}
               </span>
-              <span className="type-mono text-[0.68rem] uppercase px-2 py-0.5 bg-[#102E6A] text-[#E8EE26]">
+              <span className="type-mono text-[0.68rem] uppercase px-2 py-0.5 bg-[#102E6A] text-[#E8EE26] whitespace-nowrap">
                 {ed.score}
               </span>
             </div>
             <div>
-              <h3 className="type-display text-3xl md:text-[2.1rem] theme-heading leading-[0.92]">
+              <h3 className="type-display text-[clamp(1.6rem,2.6vw,2.15rem)] theme-heading leading-[0.94] break-words">
                 {ed.degree}
               </h3>
               <p className="type-body text-sm theme-muted mt-2">{ed.school}</p>
@@ -107,7 +107,7 @@ export function StickyYearTimeline() {
       <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
         <div className="lg:col-span-5 lg:sticky lg:top-32 flex flex-col justify-between">
           <div className="relative select-none" aria-label={`Active year ${activeYear}`}>
-            <div className="type-display theme-heading text-[clamp(5.2rem,14vw,13.5rem)] leading-[1.04] tracking-[-0.03em] tabular-nums flex items-start">
+            <div className="type-display theme-heading text-[clamp(4rem,13.5vw,13rem)] leading-[1.04] tracking-[-0.03em] tabular-nums flex items-start">
               {yearStr.split('').map((digit, idx) => (
                 <DigitReel key={idx} digit={digit} delayMs={idx * 45} />
               ))}
@@ -147,7 +147,7 @@ export function StickyYearTimeline() {
                 key={entry.yearLabel}
                 data-tl-item
                 data-tl-year={entry.yearValue}
-                className="relative pl-6 md:pl-10 pb-14 md:pb-20 last:pb-4 border-l theme-border"
+                className="relative min-w-0 pl-5 sm:pl-6 md:pl-10 pb-14 md:pb-20 last:pb-4 border-l theme-border"
               >
                 <span
                   className="absolute -left-[5px] top-2 w-[9px] h-[9px] transition-all duration-300"
@@ -170,7 +170,7 @@ export function StickyYearTimeline() {
                   )}
                 </div>
 
-                <h3 className="type-display theme-heading text-[clamp(2.2rem,4.5vw,3.9rem)] leading-[0.88] mb-2">
+                <h3 className="type-display theme-heading text-[clamp(1.9rem,4.4vw,3.9rem)] leading-[0.9] mb-2 break-words">
                   <SplitWords text={entry.title} />
                 </h3>
 

@@ -135,7 +135,7 @@ export function SeatLockWidget() {
                   key={id}
                   type="button"
                   onClick={() => toggleSeat(id)}
-                  className={`w-7 h-7 md:w-8 md:h-8 type-mono text-[0.62rem] transition-colors cursor-pointer ${bg}`}
+                  className={`w-7 h-7 sm:w-8 sm:h-8 type-mono text-[0.6rem] sm:text-[0.62rem] transition-colors cursor-pointer ${bg}`}
                   title={`${id}: ${st}${isMine ? ' (held by you)' : ''}`}
                 >
                   {id}

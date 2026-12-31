@@ -84,7 +84,7 @@ export function GitHubSection() {
             <article
               key={repo.name}
               data-reveal-block
-              className="border theme-border theme-surface p-5 md:p-6 flex flex-col justify-between gap-5 group hover:border-[#E22B23] transition-colors"
+              className="min-w-0 border theme-border theme-surface p-5 md:p-6 flex flex-col justify-between gap-5 group hover:border-[#E22B23] transition-colors"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
@@ -103,7 +103,7 @@ export function GitHubSection() {
                   </a>
                 </div>
 
-                <h3 className="type-display text-3xl theme-heading leading-none group-hover:text-[#E22B23] transition-colors">
+                <h3 className="type-display text-2xl sm:text-3xl theme-heading leading-none break-words group-hover:text-[#E22B23] transition-colors">
                   {repo.name}
                 </h3>
 

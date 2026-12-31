@@ -58,12 +58,12 @@ export function Navigation({
   const navBgStyle = menuOpen
     ? 'transparent'
     : isCreamBand
-      ? `linear-gradient(to bottom, var(--nav-cream-scrim) 0%, rgba(0,0,0,0) 82%)`
+      ? `linear-gradient(to bottom, var(--nav-cream-scrim) 0%, var(--nav-cream-scrim) 45%, rgba(0,0,0,0) 100%)`
       : theme === 'red'
-        ? 'linear-gradient(to bottom, rgba(226,43,35,0.72) 0%, rgba(226,43,35,0.0) 82%)'
+        ? 'linear-gradient(to bottom, rgba(226,43,35,0.88) 0%, rgba(226,43,35,0.55) 50%, rgba(226,43,35,0.0) 100%)'
         : theme === 'sand'
-          ? 'linear-gradient(to bottom, rgba(123,104,80,0.68) 0%, rgba(123,104,80,0.0) 82%)'
-          : 'linear-gradient(to bottom, rgba(43,91,158,0.72) 0%, rgba(43,91,158,0.0) 82%)';
+          ? 'linear-gradient(to bottom, rgba(123,104,80,0.88) 0%, rgba(123,104,80,0.52) 50%, rgba(123,104,80,0.0) 100%)'
+          : 'linear-gradient(to bottom, rgba(43,91,158,0.88) 0%, rgba(43,91,158,0.55) 50%, rgba(43,91,158,0.0) 100%)';
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -105,12 +105,12 @@ export function Navigation({
           className="w-full px-4 sm:px-6 md:px-9 lg:px-12 h-16 md:h-20 flex items-center justify-between pointer-events-auto"
         >
           {/* Left group */}
-          <div className="flex items-center gap-4 md:gap-7 hover-dim-group">
+          <div className="flex items-center gap-3 md:gap-6 lg:gap-7 hover-dim-group shrink-0">
             <button
               type="button"
               onClick={() => handleLinkClick('#skills')}
               onMouseEnter={() => ambientAudio.tick()}
-              className="hidden md:inline-block type-nav hover-dim-item cursor-pointer"
+              className="hidden md:inline-flex items-center min-h-[40px] type-nav whitespace-nowrap hover-dim-item cursor-pointer"
             >
               SKILLS
             </button>
@@ -118,7 +118,7 @@ export function Navigation({
               type="button"
               onClick={() => handleLinkClick('#projects')}
               onMouseEnter={() => ambientAudio.tick()}
-              className="hidden sm:inline-block type-nav hover-dim-item cursor-pointer"
+              className="hidden sm:inline-flex items-center min-h-[40px] type-nav whitespace-nowrap hover-dim-item cursor-pointer"
             >
               PROJECTS
             </button>
@@ -126,7 +126,7 @@ export function Navigation({
               type="button"
               onClick={() => handleLinkClick('#career')}
               onMouseEnter={() => ambientAudio.tick()}
-              className="hidden lg:inline-block type-nav hover-dim-item cursor-pointer"
+              className="hidden lg:inline-flex items-center min-h-[40px] type-nav whitespace-nowrap hover-dim-item cursor-pointer"
             >
               CAREER
             </button>
@@ -138,7 +138,7 @@ export function Navigation({
                 onOpenContact();
               }}
               onMouseEnter={() => ambientAudio.tick()}
-              className="type-nav hover-dim-item cursor-pointer sm:hidden"
+              className="inline-flex items-center min-h-[40px] type-nav whitespace-nowrap hover-dim-item cursor-pointer sm:hidden"
             >
               HIRE
             </button>
@@ -156,7 +156,7 @@ export function Navigation({
           </button>
 
           {/* Right group: Theme Toggle + Resume + Menu */}
-          <div className="flex items-center gap-3 sm:gap-5 md:gap-6 hover-dim-group">
+          <div className="flex items-center gap-2.5 sm:gap-4 md:gap-6 hover-dim-group shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -165,12 +165,12 @@ export function Navigation({
               }}
               aria-label={`Switch to ${isDarkScheme ? 'light' : 'dark'} theme`}
               title={`Switch to ${isDarkScheme ? 'light' : 'dark'} mode`}
-              className="hover-dim-item inline-flex items-center gap-1.5 type-nav cursor-pointer border border-current/30 px-2.5 py-1 hover:border-current transition-colors"
+              className="hover-dim-item inline-flex items-center justify-center gap-1.5 min-h-[36px] min-w-[36px] type-nav whitespace-nowrap cursor-pointer border border-current/30 px-2 sm:px-2.5 py-1 hover:border-current transition-colors"
             >
               {isDarkScheme ? (
-                <Sun className="w-3.5 h-3.5" />
+                <Sun className="w-3.5 h-3.5 shrink-0" />
               ) : (
-                <Moon className="w-3.5 h-3.5" />
+                <Moon className="w-3.5 h-3.5 shrink-0" />
               )}
               <span className="hidden lg:inline">{isDarkScheme ? 'LIGHT' : 'DARK'}</span>
             </button>
@@ -183,7 +183,7 @@ export function Navigation({
                 onOpenResume();
               }}
               onMouseEnter={() => ambientAudio.tick()}
-              className="hidden sm:inline-block type-nav hover-dim-item cursor-pointer"
+              className="hidden sm:inline-flex items-center min-h-[40px] type-nav whitespace-nowrap hover-dim-item cursor-pointer"
             >
               RESUME
             </button>
@@ -197,7 +197,7 @@ export function Navigation({
               onMouseEnter={() => ambientAudio.tick()}
               aria-expanded={menuOpen}
               aria-controls="fullscreen-menu"
-              className="type-nav inline-flex items-center gap-1.5 cursor-pointer transition-opacity hover:opacity-70"
+              className="type-nav inline-flex items-center min-h-[40px] gap-1.5 whitespace-nowrap cursor-pointer transition-opacity hover:opacity-70"
             >
               <span>{menuOpen ? 'CLOSE' : 'MENU'}</span>
               {menuOpen && <X className="w-4 h-4" strokeWidth={2.5} />}
@@ -215,7 +215,7 @@ export function Navigation({
         <div className="menu-curtain-bg" />
 
         <div
-          className="relative z-10 h-full w-full flex flex-col justify-between px-6 md:px-12 lg:px-16 pt-20 md:pt-22 pb-6 md:pb-8 overflow-y-auto"
+          className="relative z-10 h-full w-full flex flex-col justify-between px-5 sm:px-6 md:px-12 lg:px-16 pt-18 md:pt-20 pb-16 md:pb-8 overflow-y-auto"
           data-lenis-prevent
         >
           <ul className="flex flex-col gap-0 hover-dim-group my-auto">
@@ -232,10 +232,10 @@ export function Navigation({
                       : `${(MENU_ITEMS.length - idx) * 0.02}s`,
                   }}
                 >
-                  <span className="type-accent text-[#E8EE26] text-base md:text-xl w-8 md:w-10 shrink-0">
+                  <span className="type-accent text-[#E8EE26] text-base md:text-xl w-7 sm:w-8 md:w-10 shrink-0">
                     {item.num}
                   </span>
-                  <span className="type-display text-[#ECE8DC] group-hover:text-[#E8EE26] transition-colors text-[clamp(2.3rem,5.2vw,4.7rem)] leading-[0.88]">
+                  <span className="type-display text-[#ECE8DC] group-hover:text-[#E8EE26] transition-colors text-[clamp(2rem,4.9vw,4.5rem)] leading-[0.88]">
                     {item.label}
                   </span>
                   <span className="hidden md:inline-block type-mono text-[#ECE8DC]/75 group-hover:text-[#ECE8DC] ml-3 uppercase truncate max-w-[34vw]">
@@ -249,18 +249,18 @@ export function Navigation({
 
           {/* Bottom contact + social strip */}
           <div
-            className={`border-t border-[#ECE8DC]/25 pt-4 mt-4 pr-16 md:pr-20 flex flex-col md:flex-row md:items-end justify-between gap-4 text-[#ECE8DC] transition-opacity duration-500 ${
+            className={`border-t border-[#ECE8DC]/25 pt-4 mt-4 md:pr-20 flex flex-col md:flex-row md:items-end justify-between gap-4 text-[#ECE8DC] transition-opacity duration-500 ${
               menuOpen ? 'opacity-100 delay-500' : 'opacity-0'
             }`}
           >
-            <div className="space-y-1">
+            <div className="space-y-1 min-w-0">
               <p className="type-accent text-lg md:text-xl text-[#E8EE26]">
                 {PROFILE.location}
               </p>
               <div className="flex flex-wrap items-center gap-3 text-sm font-medium">
                 <a
                   href={`mailto:${PROFILE.email}`}
-                  className="underline underline-offset-4 hover:text-[#E8EE26] transition-colors"
+                  className="underline underline-offset-4 break-all sm:break-normal hover:text-[#E8EE26] transition-colors"
                 >
                   {PROFILE.email}
                 </a>

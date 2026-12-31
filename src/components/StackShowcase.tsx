@@ -69,7 +69,7 @@ export function StackShowcase() {
           </div>
 
           <div
-            className="stretched-word text-[#E22B23] text-[clamp(1.55rem,6.6vw,6.4rem)] py-4 md:py-7 px-1"
+            className="stretched-word text-[#E22B23] text-[clamp(1.38rem,6.6vw,6.4rem)] py-4 md:py-7 px-0.5 sm:px-1"
             aria-hidden="true"
             data-parallax-speed="-14"
           >
@@ -185,7 +185,7 @@ export function StackShowcase() {
                 {group.items.map((skill) => (
                   <span
                     key={`${group.id}-${skill.name}`}
-                    className={`type-body text-sm md:text-base font-semibold px-3.5 py-1.5 inline-flex items-center gap-2 ${
+                    className={`type-body text-sm md:text-base font-semibold px-3 sm:px-3.5 py-1.5 max-w-full break-words inline-flex flex-wrap items-center gap-2 ${
                       skill.learning
                         ? 'theme-chip-learning'
                         : 'theme-chip border'

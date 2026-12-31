@@ -82,7 +82,7 @@ function ProjectActionBar({
           href={project.liveUrl}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 bg-[#E22B23] text-[#ECE8DC] px-4 py-2.5 type-nav hover:bg-[#102E6A] transition-colors"
+          className="inline-flex items-center justify-center gap-1.5 bg-[#E22B23] text-[#ECE8DC] px-4 py-2.5 min-h-[42px] type-nav hover:bg-[#102E6A] transition-colors"
         >
           LIVE DEMO <ExternalLink className="w-3.5 h-3.5" />
         </a>
@@ -97,7 +97,7 @@ function ProjectActionBar({
           href={project.backendUrl}
           target="_blank"
           rel="noreferrer"
-          className={`inline-flex items-center gap-1.5 border px-3.5 py-2.5 type-nav transition-colors ${secondaryCls}`}
+          className={`inline-flex items-center justify-center gap-1.5 border px-3.5 py-2.5 min-h-[42px] type-nav transition-colors ${secondaryCls}`}
         >
           <Server className="w-3.5 h-3.5" /> BACKEND
         </a>
@@ -107,7 +107,7 @@ function ProjectActionBar({
         href={project.repoUrl}
         target="_blank"
         rel="noreferrer"
-        className={`inline-flex items-center gap-1.5 border px-3.5 py-2.5 type-nav transition-colors ${secondaryCls}`}
+        className={`inline-flex items-center justify-center gap-1.5 border px-3.5 py-2.5 min-h-[42px] type-nav transition-colors ${secondaryCls}`}
       >
         <Github className="w-3.5 h-3.5" /> GITHUB
       </a>
@@ -536,18 +536,18 @@ export default function App() {
             {/* Left Introduction Column */}
             <div className="lg:col-span-8 space-y-4 md:space-y-5">
               {/* Availability Indicator */}
-              <div data-hero-fade className="inline-flex items-center gap-2.5 px-3.5 py-1.5 border border-[#E8EE26]/55 bg-[#102E6A]/70">
+              <div data-hero-fade className="inline-flex max-w-full items-center gap-2.5 px-3 sm:px-3.5 py-1.5 border border-[#E8EE26]/55 bg-[#102E6A]/70">
                 <span className="w-2.5 h-2.5 rounded-full bg-[#4ADE80] status-dot-pulse shrink-0" />
-                <span className="type-mono text-[0.68rem] text-[#ECE8DC] tracking-wide">
+                <span className="type-mono text-[0.65rem] sm:text-[0.68rem] leading-snug text-[#ECE8DC] tracking-wide">
                   {PROFILE.availability}
                 </span>
               </div>
 
               <div data-hero-fade className="space-y-2">
-                <p className="type-accent text-xl sm:text-2xl text-[#E8EE26]">
+                <p className="type-accent text-lg sm:text-2xl text-[#E8EE26]">
                   01 · {PROFILE.role}
                 </p>
-                <h1 className="type-display text-[#E8EE26] text-[clamp(2.9rem,6.4vw,6.2rem)] leading-[0.86] tracking-[-0.02em]">
+                <h1 className="type-display text-[#E8EE26] text-[clamp(2.5rem,6.4vw,6.2rem)] leading-[0.86] tracking-[-0.02em] break-words">
                   {PROFILE.heroHeading}
                 </h1>
               </div>
@@ -575,18 +575,18 @@ export default function App() {
               </div>
 
               {/* Primary CTAs */}
-              <div data-hero-fade className="flex flex-wrap items-center gap-3 pt-1">
+              <div data-hero-fade className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => handleNavigate('#projects')}
-                  className="inline-flex items-center gap-2 bg-[#E8EE26] text-[#111111] px-5 py-2.5 type-nav font-bold hover:bg-[#ECE8DC] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#E8EE26] text-[#111111] px-5 py-3 sm:py-2.5 min-h-[44px] type-nav font-bold hover:bg-[#ECE8DC] transition-colors cursor-pointer"
                 >
                   VIEW MY PROJECTS <ArrowUpRight className="w-4 h-4" />
                 </button>
                 <button
                   type="button"
                   onClick={handleResumeAction}
-                  className="inline-flex items-center gap-2 bg-[#E22B23] text-[#ECE8DC] px-5 py-2.5 type-nav font-bold hover:bg-[#102E6A] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#E22B23] text-[#ECE8DC] px-5 py-3 sm:py-2.5 min-h-[44px] type-nav font-bold hover:bg-[#102E6A] transition-colors cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
                   {PROFILE.resumePdfUrl ? 'DOWNLOAD RESUME' : 'RESUME / SAVE PDF'}
@@ -594,7 +594,7 @@ export default function App() {
                 <button
                   type="button"
                   onClick={() => handleNavigate('#contact')}
-                  className="inline-flex items-center gap-2 border border-[#ECE8DC]/60 text-[#ECE8DC] px-5 py-2.5 type-nav hover:border-[#E8EE26] hover:text-[#E8EE26] transition-colors cursor-pointer"
+                  className="inline-flex items-center justify-center gap-2 border border-[#ECE8DC]/60 text-[#ECE8DC] px-5 py-3 sm:py-2.5 min-h-[44px] type-nav hover:border-[#E8EE26] hover:text-[#E8EE26] transition-colors cursor-pointer"
                 >
                   <Mail className="w-4 h-4" /> CONTACT ME
                 </button>
@@ -633,7 +633,7 @@ export default function App() {
 
             {/* Right Real Portrait Card */}
             <div data-hero-fade className="lg:col-span-4 flex justify-center lg:justify-end">
-              <div className="w-[74vw] max-w-[300px]">
+              <div className="w-full max-w-[260px] sm:max-w-[300px] lg:max-w-[320px]">
                 <SketchFrame
                   outerColor="#E8EE26"
                   innerColor="#2B5B9E"
@@ -679,20 +679,20 @@ export default function App() {
         >
           <div
             data-portrait-pin
-            className="min-h-[96svh] w-full flex flex-col items-center justify-center px-5 md:px-10 relative overflow-hidden"
+            className="min-h-[78svh] md:min-h-[92svh] w-full flex flex-col items-center justify-center px-3 sm:px-6 md:px-10 relative overflow-hidden"
           >
-            <div className="relative w-full max-w-[1440px] flex items-center justify-center">
+            <div className="relative w-full max-w-[1440px] flex items-center justify-center gap-1.5 sm:gap-2 md:gap-0">
               <span
                 data-portrait-left
                 aria-hidden="true"
-                className="type-display text-[#E22B23] text-[clamp(3.6rem,12.2vw,12rem)] leading-none select-none z-20 -mr-[2.5vw] md:-mr-[1.5vw] pointer-events-none"
+                className="type-display text-[#E22B23] text-[clamp(2rem,10.8vw,12rem)] leading-none select-none z-20 md:-mr-[1.5vw] pointer-events-none"
               >
                 {PROFILE.firstName}
               </span>
 
               <div
                 data-portrait-frame
-                className="relative z-10 w-[64vw] sm:w-[46vw] md:w-[34vw] max-w-[410px] aspect-[4/5] border border-[#E22B23] bg-[#24323F] overflow-hidden shadow-[0_24px_70px_rgba(16,46,106,0.18)]"
+                className="relative z-10 w-[44vw] sm:w-[40vw] md:w-[33vw] max-w-[410px] aspect-[4/5] border border-[#E22B23] bg-[#24323F] overflow-hidden shadow-[0_24px_70px_rgba(16,46,106,0.18)] shrink-0"
               >
                 <img
                   src="/images/ajay-portrait.webp"
@@ -711,7 +711,7 @@ export default function App() {
                       'linear-gradient(to top, rgba(17,17,17,0.75) 0%, rgba(17,17,17,0.0) 100%)',
                   }}
                 />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[#ECE8DC] type-mono text-[0.62rem] uppercase">
+                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 flex flex-wrap items-center justify-between gap-1 text-[#ECE8DC] type-mono text-[0.52rem] sm:text-[0.62rem] uppercase">
                   <span>B.Tech CSD · MIT</span>
                   <span>June 2027</span>
                 </div>
@@ -720,7 +720,7 @@ export default function App() {
               <span
                 data-portrait-right
                 aria-hidden="true"
-                className="type-display text-[#E22B23] text-[clamp(3.6rem,12.2vw,12rem)] leading-none select-none z-20 -ml-[2.5vw] md:-ml-[1.5vw] pointer-events-none"
+                className="type-display text-[#E22B23] text-[clamp(2rem,10.8vw,12rem)] leading-none select-none z-20 md:-ml-[1.5vw] pointer-events-none"
               >
                 {PROFILE.lastName}
               </span>
@@ -779,17 +779,17 @@ export default function App() {
                   onMouseEnter={() => ambientAudio.tick()}
                   className="hover-dim-item group flex items-baseline justify-between gap-4 py-5 text-left cursor-pointer"
                 >
-                  <div className="flex items-baseline gap-3">
-                    <span className="type-accent text-xl text-[#E22B23]">{chap.num}</span>
-                    <span className="type-display text-4xl sm:text-5xl theme-heading group-hover:text-[#E22B23] transition-colors">
+                  <div className="flex items-baseline gap-3 min-w-0">
+                    <span className="type-accent text-lg sm:text-xl text-[#E22B23] shrink-0">{chap.num}</span>
+                    <span className="type-display text-3xl sm:text-5xl theme-heading group-hover:text-[#E22B23] transition-colors">
                       {chap.label}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 shrink-0">
                     <span className="type-mono text-[0.65rem] uppercase theme-muted hidden sm:inline">
                       {chap.meta}
                     </span>
-                    <ArrowUpRight className="w-5 h-5 text-[#E22B23] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" />
+                    <ArrowUpRight className="w-5 h-5 text-[#E22B23] transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 shrink-0" />
                   </div>
                 </button>
               ))}
@@ -1012,39 +1012,39 @@ export default function App() {
               {/* ── 01. CURRENT INTERNSHIP: WeIntern Pvt. Ltd. (Active / Ongoing) ── */}
               <article
                 data-reveal-block
-                className="mb-12 rounded-2xl border-2 border-[#E8EE26] bg-[#111318] text-[#ECE8DC] p-6 sm:p-8 lg:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.28)]"
+                className="mb-12 rounded-2xl border-2 border-[#E8EE26] bg-[#111318] text-[#ECE8DC] p-4 sm:p-8 lg:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.28)]"
               >
                 <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-6 pb-6 border-b border-[#ECE8DC]/15">
-                  <div className="flex items-start gap-4 sm:gap-5">
+                  <div className="flex items-start gap-3.5 sm:gap-5 min-w-0">
                     {/* Brand Monogram Badge (no fake external logo invented) */}
                     <div
                       aria-hidden="true"
-                      className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl bg-[#2B5B9E] border border-[#E8EE26]/60 flex items-center justify-center shrink-0"
+                      className="w-12 h-12 sm:w-16 sm:h-16 rounded-xl bg-[#2B5B9E] border border-[#E8EE26]/60 flex items-center justify-center shrink-0"
                     >
-                      <span className="type-display text-3xl text-[#E8EE26] leading-none">
+                      <span className="type-display text-2xl sm:text-3xl text-[#E8EE26] leading-none">
                         {CURRENT_INTERNSHIP.shortMark}
                       </span>
                     </div>
 
                     <div className="space-y-1.5 min-w-0">
                       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#10B981]/15 border border-[#4ADE80]/55 text-[#4ADE80]">
-                        <span className="w-2 h-2 rounded-full bg-[#4ADE80] status-dot-pulse" />
-                        <span className="type-mono text-[0.66rem] uppercase font-medium tracking-wider">
+                        <span className="w-2 h-2 rounded-full bg-[#4ADE80] status-dot-pulse shrink-0" />
+                        <span className="type-mono text-[0.64rem] sm:text-[0.66rem] uppercase font-medium tracking-wider">
                           {CURRENT_INTERNSHIP.status}
                         </span>
                       </div>
 
-                      <h3 className="type-display text-4xl sm:text-5xl text-[#E8EE26] leading-[0.88]">
+                      <h3 className="type-display text-3xl sm:text-5xl text-[#E8EE26] leading-[0.9] break-words">
                         {CURRENT_INTERNSHIP.company}
                       </h3>
-                      <p className="type-accent text-xl sm:text-2xl text-[#ECE8DC]/90">
+                      <p className="type-accent text-lg sm:text-2xl text-[#ECE8DC]/90">
                         {CURRENT_INTERNSHIP.role}
                       </p>
                     </div>
                   </div>
 
                   {/* Quick Details Grid */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 lg:min-w-[380px]">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-[390px] xl:w-[440px] lg:shrink-0">
                     <div className="border border-[#ECE8DC]/15 rounded-lg p-3 bg-[#181B22]">
                       <p className="flex items-center gap-1.5 type-mono text-[0.62rem] uppercase text-[#E8EE26]">
                         <Calendar className="w-3.5 h-3.5" /> Start Date
@@ -1267,16 +1267,16 @@ export default function App() {
                         href={cert.fileUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 border border-[#ECE8DC]/45 text-[#ECE8DC] px-3 py-2.5 rounded-lg type-nav text-[0.7rem] hover:border-[#E8EE26] hover:text-[#E8EE26] transition-colors"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 border border-[#ECE8DC]/45 text-[#ECE8DC] px-2.5 py-2.5 min-h-[42px] rounded-lg type-nav text-[0.68rem] sm:text-[0.7rem] whitespace-nowrap hover:border-[#E8EE26] hover:text-[#E8EE26] transition-colors"
                       >
-                        <Eye className="w-3.5 h-3.5" /> VIEW
+                        <Eye className="w-3.5 h-3.5 shrink-0" /> VIEW
                       </a>
                       <a
                         href={cert.fileUrl}
                         download={cert.downloadName}
-                        className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#E8EE26] text-[#111111] px-3 py-2.5 rounded-lg type-nav text-[0.7rem] font-bold hover:bg-[#ECE8DC] transition-colors"
+                        className="flex-1 inline-flex items-center justify-center gap-1.5 bg-[#E8EE26] text-[#111111] px-2.5 py-2.5 min-h-[42px] rounded-lg type-nav text-[0.68rem] sm:text-[0.7rem] font-bold whitespace-nowrap hover:bg-[#ECE8DC] transition-colors"
                       >
-                        <Download className="w-3.5 h-3.5" /> DOWNLOAD
+                        <Download className="w-3.5 h-3.5 shrink-0" /> DOWNLOAD
                       </a>
                     </div>
                   </article>
@@ -1294,7 +1294,7 @@ export default function App() {
             className="relative theme-canvas px-5 md:px-10 lg:px-14 py-20 md:py-28 overflow-hidden"
           >
             <div className="max-w-[1440px] mx-auto">
-              <div className="relative min-h-[60vh] md:min-h-[72vh] flex flex-col lg:flex-row items-center justify-center">
+              <div className="relative min-h-[48vh] md:min-h-[68vh] flex flex-col lg:flex-row items-center justify-center">
                 <div className="lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2 z-20 text-center lg:text-left mb-6 lg:mb-0 pointer-events-none select-none lg:max-w-[30%]">
                   <p className="type-accent text-xl md:text-2xl theme-heading mb-2">
                     {ACHIEVEMENT.badge}
@@ -1394,12 +1394,12 @@ export default function App() {
               </p>
 
               <div className="space-y-3 pt-2 max-w-[460px]">
-                <div className="border border-[#ECE8DC]/30 bg-[#102E6A]/45 p-4 flex items-center justify-between gap-3">
-                  <div className="flex items-center gap-3 min-w-0">
+                <div className="border border-[#ECE8DC]/30 bg-[#102E6A]/45 p-3.5 sm:p-4 flex items-center justify-between gap-2.5">
+                  <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
                     <Mail className="w-5 h-5 text-[#E8EE26] shrink-0" />
                     <a
                       href={`mailto:${PROFILE.email}`}
-                      className="truncate text-sm md:text-base hover:text-[#E8EE26] transition-colors"
+                      className="break-all sm:truncate text-xs sm:text-sm md:text-base hover:text-[#E8EE26] transition-colors"
                     >
                       {PROFILE.email}
                     </a>
@@ -1458,7 +1458,7 @@ export default function App() {
             </div>
 
             {/* Right Honest Mailto Contact Form */}
-            <div className="lg:col-span-6 bg-[#111111] border-2 border-[#E8EE26] p-6 md:p-8 space-y-5 shadow-[0_24px_70px_rgba(10,18,40,0.38)]">
+            <div className="lg:col-span-6 bg-[#111111] border-2 border-[#E8EE26] p-4 sm:p-6 md:p-8 space-y-5 shadow-[0_24px_70px_rgba(10,18,40,0.38)] min-w-0">
               <div className="flex items-center justify-between gap-2 border-b border-[#ECE8DC]/15 pb-3">
                 <span className="type-mono text-[0.7rem] uppercase text-[#E8EE26]">
                   Send a Message
@@ -1487,7 +1487,7 @@ export default function App() {
                       value={formName}
                       onChange={(e) => setFormName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full bg-[#181A20] border border-[#ECE8DC]/25 px-3.5 py-2.5 text-sm text-[#ECE8DC] focus:outline-none focus:border-[#E8EE26]"
+                      className="w-full min-h-[44px] bg-[#181A20] border border-[#ECE8DC]/25 px-3.5 py-2.5 text-sm text-[#ECE8DC] focus:outline-none focus:border-[#E8EE26]"
                     />
                   </label>
                   <label className="block space-y-1.5">
@@ -1500,7 +1500,7 @@ export default function App() {
                       value={formEmail}
                       onChange={(e) => setFormEmail(e.target.value)}
                       placeholder="you@company.com"
-                      className="w-full bg-[#181A20] border border-[#ECE8DC]/25 px-3.5 py-2.5 text-sm text-[#ECE8DC] focus:outline-none focus:border-[#E8EE26]"
+                      className="w-full min-h-[44px] bg-[#181A20] border border-[#ECE8DC]/25 px-3.5 py-2.5 text-sm text-[#ECE8DC] focus:outline-none focus:border-[#E8EE26]"
                     />
                   </label>
                 </div>
@@ -1515,7 +1515,7 @@ export default function App() {
                     value={formSubject}
                     onChange={(e) => setFormSubject(e.target.value)}
                     placeholder="Software Engineering Opportunity / Project"
-                    className="w-full bg-[#181A20] border border-[#ECE8DC]/25 px-3.5 py-2.5 text-sm text-[#ECE8DC] focus:outline-none focus:border-[#E8EE26]"
+                    className="w-full min-h-[44px] bg-[#181A20] border border-[#ECE8DC]/25 px-3.5 py-2.5 text-sm text-[#ECE8DC] focus:outline-none focus:border-[#E8EE26]"
                   />
                 </label>
 
@@ -1613,7 +1613,7 @@ export default function App() {
                     — SAY HELLO —
                   </button>
                 </p>
-                <p className="type-mono text-[0.7rem] text-[#ECE8DC]/90">
+                <p className="type-mono text-[0.68rem] sm:text-[0.7rem] text-[#ECE8DC]/90 break-words">
                   {PROFILE.email} · {PROFILE.phone}
                 </p>
               </div>
@@ -1665,14 +1665,14 @@ export default function App() {
             </div>
 
             <div className="pt-8 pb-4 select-none">
-              <div className="w-full flex justify-between border-b-2 border-[#ECE8DC]/85 pb-2 type-display text-[clamp(2.2rem,8.5vw,8rem)] text-[#ECE8DC] leading-none">
+              <div className="w-full flex justify-between border-b-2 border-[#ECE8DC]/85 pb-2 type-display text-[clamp(1.7rem,8.3vw,8rem)] text-[#ECE8DC] leading-none">
                 {'AJAY JADHAV'.split('').map((ch, idx) => (
                   <span key={idx}>{ch === ' ' ? '\u00A0' : ch}</span>
                 ))}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 pr-16 md:pr-20 type-mono text-[0.66rem] uppercase text-[#ECE8DC]/85">
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-2 pr-14 sm:pr-16 md:pr-20 type-mono text-[0.62rem] sm:text-[0.66rem] uppercase text-[#ECE8DC]/85">
               <span>© 2026 {PROFILE.fullName}</span>
               <span>React · TypeScript · Tailwind · GSAP · Lenis</span>
             </div>
