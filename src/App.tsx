@@ -42,7 +42,6 @@ import { Navigation } from './components/Navigation';
 import {
   BracketButton,
   MonogramAJ,
-  SketchFrame,
   SplitChars,
   SplitWords,
   TornEdge,
@@ -353,12 +352,11 @@ export default function App() {
         );
       });
 
-      /* Hero scroll parallax */
+      /* Subtle GPU-composited Hero background layer parallax */
       const heroStage = document.querySelector<HTMLElement>('[data-hero-stage]');
       if (heroStage) {
-        gsap.to('[data-hero-media]', {
-          yPercent: -10,
-          scale: 1.07,
+        gsap.to('[data-hero-bg-layer]', {
+          yPercent: -8,
           ease: 'none',
           scrollTrigger: {
             trigger: heroStage,
@@ -367,29 +365,6 @@ export default function App() {
             scrub: true,
           },
         });
-      }
-
-      /* Pinned portrait flanking spread */
-      const portraitPin = document.querySelector<HTMLElement>('[data-portrait-pin]');
-      if (portraitPin) {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: portraitPin,
-            start: 'top top',
-            end: '+=780',
-            pin: true,
-            scrub: 0.55,
-          },
-        });
-        tl.to('[data-portrait-left]', { xPercent: -44, opacity: 0.28, ease: 'none' }, 0)
-          .to('[data-portrait-right]', { xPercent: 44, opacity: 0.28, ease: 'none' }, 0)
-          .to('[data-portrait-frame]', { scale: 1.06, ease: 'none' }, 0)
-          .fromTo(
-            '[data-portrait-caption]',
-            { y: 20, opacity: 0 },
-            { y: 0, opacity: 1, ease: 'none' },
-            0.22
-          );
       }
 
       /* Full-bleed parallax interlude */
@@ -468,22 +443,34 @@ export default function App() {
     };
   }, []);
 
-  /* Hero entrance choreography after preloader exits */
+  /* Mobile-friendly IntersectionObserver scroll/entry reveals for Hero elements */
   useEffect(() => {
     if (!entered) return;
     window.setTimeout(() => ScrollTrigger.refresh(), 140);
+
+    const targets = Array.from(document.querySelectorAll<HTMLElement>('.hero-reveal'));
+    if (!targets.length) return;
+
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      targets.forEach((el) => el.classList.add('is-visible'));
+      return;
+    }
 
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '[data-hero-fade]',
-        { y: 22, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.85, ease: 'power3.out', stagger: 0.08, delay: 0.12 }
-      );
-    }, rootRef);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+    );
 
-    return () => ctx.revert();
+    targets.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
   }, [entered]);
 
   const creamTearHex = colorScheme === 'dark' ? '#0B0D12' : '#ECE8DC';
@@ -507,235 +494,187 @@ export default function App() {
 
       <main className="relative w-full">
         {/* ═══════════════════════════════════════════════════════════
-            (01 · HERO) — Cobalt Sky + Real Portrait + Recruiter CTAs
+            (01 · HERO) — Pure Typographic & Geometric Editorial Hero (No Portrait)
             ═══════════════════════════════════════════════════════════ */}
         <section
           data-theme="blue"
           data-hero-stage
-          className="relative min-h-[100svh] w-full bg-[#2B5B9E] text-[#ECE8DC] overflow-hidden flex flex-col justify-center pt-20 pb-10 md:pt-22 md:pb-12 px-5 md:px-10 lg:px-14"
+          className="relative min-h-[100svh] w-full bg-[#102E6A] text-[#ECE8DC] overflow-hidden flex flex-col justify-center pt-24 pb-14 md:pt-28 md:pb-16 px-5 md:px-10 lg:px-14"
         >
-          {/* Painterly cobalt/cloud/crimson backdrop */}
-          <div className="absolute inset-0 z-0 overflow-hidden" data-hero-media>
-            <img
-              src="/images/hero-scene.webp"
-              width={1344}
-              height={756}
-              alt="Minimalist cobalt sky with clouds and crimson architectural spire"
-              className="w-full h-full object-cover object-center"
-            />
+          {/* Abstract Gradient, Subtle Grid & Ambient Glowing Accents (Zero Photos) */}
+          <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden" data-hero-bg-layer>
             <div
               className="absolute inset-0"
               style={{
                 background:
-                  'linear-gradient(120deg, rgba(16,46,106,0.88) 0%, rgba(43,91,158,0.68) 54%, rgba(16,46,106,0.72) 100%)',
+                  'radial-gradient(circle at 18% 22%, rgba(43,91,158,0.92) 0%, rgba(16,46,106,0.96) 52%, #0B1938 100%)',
+              }}
+            />
+            <div className="absolute inset-0 hero-grid-bg opacity-85" />
+            <div
+              className="hero-orb-drift absolute -top-24 -left-20 w-[320px] sm:w-[460px] h-[320px] sm:h-[460px] rounded-full blur-3xl opacity-25"
+              style={{ background: 'radial-gradient(circle, #E8EE26 0%, transparent 70%)' }}
+            />
+            <div
+              className="hero-orb-drift absolute -bottom-28 right-[-8%] w-[300px] sm:w-[440px] h-[300px] sm:h-[440px] rounded-full blur-3xl opacity-20"
+              style={{
+                background: 'radial-gradient(circle, #E22B23 0%, transparent 70%)',
+                animationDelay: '-5s',
               }}
             />
           </div>
 
-          <div className="relative z-10 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left Introduction Column */}
-            <div className="lg:col-span-8 space-y-4 md:space-y-5">
-              {/* Availability Indicator */}
-              <div data-hero-fade className="inline-flex max-w-full items-center gap-2.5 px-3 sm:px-3.5 py-1.5 border border-[#E8EE26]/55 bg-[#102E6A]/70">
+          <div className="relative z-10 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Primary Introduction */}
+            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
+              {/* Availability Badge */}
+              <div
+                className="hero-reveal inline-flex max-w-full items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#4ADE80]/45 bg-[#0B1938]/75 backdrop-blur-sm"
+                style={{ ['--reveal-delay' as string]: '40ms' }}
+              >
                 <span className="w-2.5 h-2.5 rounded-full bg-[#4ADE80] status-dot-pulse shrink-0" />
-                <span className="type-mono text-[0.65rem] sm:text-[0.68rem] leading-snug text-[#ECE8DC] tracking-wide">
-                  {PROFILE.availability}
+                <span className="type-mono text-[0.68rem] sm:text-xs text-[#ECE8DC] tracking-wide">
+                  Available for Opportunities
                 </span>
               </div>
 
-              <div data-hero-fade className="space-y-2">
-                <p className="type-accent text-lg sm:text-2xl text-[#E8EE26]">
-                  01 · {PROFILE.role}
-                </p>
-                <h1 className="type-display text-[#E8EE26] text-[clamp(2.5rem,6.4vw,6.2rem)] leading-[0.86] tracking-[-0.02em] break-words">
-                  {PROFILE.heroHeading}
+              {/* Bold Modern Name & Professional Title */}
+              <div
+                className="hero-reveal space-y-2.5"
+                style={{ ['--reveal-delay' as string]: '110ms' }}
+              >
+                <h1 className="type-display text-[#E8EE26] text-[clamp(3.3rem,10.5vw,8.4rem)] leading-[0.84] tracking-[-0.025em] break-words">
+                  AJAY <span className="text-[#ECE8DC]">JADHAV</span>
                 </h1>
+                <p className="type-accent text-2xl sm:text-3xl md:text-4xl text-[#ECE8DC] leading-tight">
+                  Full Stack Developer with AI
+                </p>
               </div>
 
+              {/* Short Introduction */}
               <p
-                data-hero-fade
-                className="type-body text-base sm:text-lg text-[#ECE8DC]/92 max-w-[56ch] leading-[1.48]"
+                className="hero-reveal type-body text-base sm:text-lg md:text-xl text-[#ECE8DC]/88 max-w-[54ch] leading-[1.55]"
+                style={{ ['--reveal-delay' as string]: '180ms' }}
               >
-                {PROFILE.heroSubtitle}
+                Engineering scalable web applications and intelligent software across{' '}
+                <span className="text-[#E8EE26] font-semibold">Full Stack Development</span>, the{' '}
+                <span className="text-[#ECE8DC] font-semibold">MERN Stack</span>,{' '}
+                <span className="text-[#ECE8DC] font-semibold">Python</span>, and{' '}
+                <span className="text-[#E8EE26] font-semibold">Generative AI</span>.
               </p>
 
-              {/* Highlight Technologies */}
+              {/* Primary & Secondary CTAs */}
               <div
-                data-hero-fade
-                className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 type-mono text-[0.7rem] uppercase text-[#E8EE26]"
+                className="hero-reveal flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-1"
+                style={{ ['--reveal-delay' as string]: '250ms' }}
               >
-                {PROFILE.heroTechLine.map((tech, idx) => (
-                  <span key={tech} className="inline-flex items-center gap-2.5">
-                    <span>{tech}</span>
-                    {idx < PROFILE.heroTechLine.length - 1 && (
-                      <span className="text-[#ECE8DC]/45">|</span>
-                    )}
-                  </span>
-                ))}
-              </div>
-
-              {/* Primary CTAs */}
-              <div data-hero-fade className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 pt-1">
                 <button
                   type="button"
                   onClick={() => handleNavigate('#projects')}
-                  className="inline-flex items-center justify-center gap-2 bg-[#E8EE26] text-[#111111] px-5 py-3 sm:py-2.5 min-h-[44px] type-nav font-bold hover:bg-[#ECE8DC] transition-colors cursor-pointer"
+                  onMouseEnter={() => ambientAudio.tick()}
+                  className="group inline-flex items-center justify-center gap-2 bg-[#E8EE26] text-[#111111] px-6 py-3.5 min-h-[46px] type-nav font-bold hover:bg-[#ECE8DC] transition-all duration-300 hover:-translate-y-0.5 shadow-[0_10px_28px_rgba(232,238,38,0.18)] cursor-pointer"
                 >
-                  VIEW MY PROJECTS <ArrowUpRight className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleResumeAction}
-                  className="inline-flex items-center justify-center gap-2 bg-[#E22B23] text-[#ECE8DC] px-5 py-3 sm:py-2.5 min-h-[44px] type-nav font-bold hover:bg-[#102E6A] transition-colors cursor-pointer"
-                >
-                  <Download className="w-4 h-4" />
-                  {PROFILE.resumePdfUrl ? 'DOWNLOAD RESUME' : 'RESUME / SAVE PDF'}
+                  EXPLORE MY WORK
+                  <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </button>
                 <button
                   type="button"
                   onClick={() => handleNavigate('#contact')}
-                  className="inline-flex items-center justify-center gap-2 border border-[#ECE8DC]/60 text-[#ECE8DC] px-5 py-3 sm:py-2.5 min-h-[44px] type-nav hover:border-[#E8EE26] hover:text-[#E8EE26] transition-colors cursor-pointer"
+                  onMouseEnter={() => ambientAudio.tick()}
+                  className="inline-flex items-center justify-center gap-2 border border-[#ECE8DC]/55 bg-[#0B1938]/40 text-[#ECE8DC] px-6 py-3.5 min-h-[46px] type-nav hover:border-[#E8EE26] hover:text-[#E8EE26] transition-all duration-300 hover:-translate-y-0.5 cursor-pointer"
                 >
                   <Mail className="w-4 h-4" /> CONTACT ME
                 </button>
               </div>
 
               {/* Social Links */}
-              <div data-hero-fade className="flex flex-wrap items-center gap-4 pt-1 type-mono text-[0.7rem] uppercase">
+              <div
+                className="hero-reveal flex flex-wrap items-center gap-5 pt-2 type-mono text-xs uppercase"
+                style={{ ['--reveal-delay' as string]: '320ms' }}
+              >
                 <a
                   href={PROFILE.links.github}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[40px] text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-colors"
                 >
-                  <Github className="w-4 h-4" /> GitHub Profile
+                  <Github className="w-4 h-4" /> GitHub
                 </a>
-                <span className="opacity-35">·</span>
+                <span className="opacity-35" aria-hidden="true">·</span>
                 <a
                   href={PROFILE.links.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[40px] text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-colors"
                 >
-                  <Linkedin className="w-4 h-4" /> LinkedIn Profile
-                </a>
-                <span className="opacity-35">·</span>
-                <a
-                  href={PROFILE.links.instagram}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-colors"
-                >
-                  <Instagram className="w-4 h-4" /> Instagram
+                  <Linkedin className="w-4 h-4" /> LinkedIn
                 </a>
               </div>
             </div>
 
-            {/* Right Real Portrait Card */}
-            <div data-hero-fade className="lg:col-span-4 flex justify-center lg:justify-end">
-              <div className="w-full max-w-[260px] sm:max-w-[300px] lg:max-w-[320px]">
-                <SketchFrame
-                  outerColor="#E8EE26"
-                  innerColor="#2B5B9E"
-                  aspect="aspect-[4/5]"
-                >
-                  <img
-                    src="/images/ajay-portrait.webp"
-                    width={900}
-                    height={900}
-                    alt="Ajay Jadhav — Full Stack Developer with AI"
-                    className="w-full h-full object-cover object-top"
-                  />
-                  <div
-                    className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
-                    style={{
-                      background:
-                        'linear-gradient(to top, rgba(11,13,18,0.85) 0%, rgba(11,13,18,0) 100%)',
-                    }}
-                  />
-                  <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between type-mono text-[0.62rem] uppercase text-[#ECE8DC]">
-                    <span>{PROFILE.fullName}</span>
-                    <span className="text-[#E8EE26]">CGPA {PROFILE.cgpa}</span>
-                  </div>
-                </SketchFrame>
-                <p className="mt-3.5 type-mono text-[0.64rem] uppercase text-[#ECE8DC]/85 text-center leading-relaxed">
-                  Chhatrapati Sambhajinagar · June 2027
-                </p>
+            {/* Right Abstract Geometric Architectural Module (Zero Images) */}
+            <div
+              className="hero-reveal lg:col-span-5 flex justify-center lg:justify-end"
+              style={{ ['--reveal-delay' as string]: '220ms' }}
+            >
+              <div className="relative w-full max-w-[440px] rounded-2xl border border-[#ECE8DC]/20 bg-[#0B1938]/70 backdrop-blur-md p-6 sm:p-8 overflow-hidden shadow-[0_24px_60px_rgba(7,16,38,0.45)] group hover:border-[#E8EE26]/60 transition-colors duration-300">
+                {/* Decorative corner ticks */}
+                <span className="absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-[#E8EE26]/70" />
+                <span className="absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-[#E8EE26]/70" />
+                <span className="absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-[#E22B23]/80" />
+                <span className="absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-[#E22B23]/80" />
+
+                <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#ECE8DC]/15 type-mono text-[0.65rem] uppercase text-[#ECE8DC]/75">
+                  <span>Architecture · Focus</span>
+                  <span className="text-[#E8EE26]">2026 / 2027</span>
+                </div>
+
+                {/* Centered animated orbital geometry + AJ Monogram */}
+                <div className="relative my-6 sm:my-8 flex items-center justify-center h-40 sm:h-48">
+                  <div className="hero-ring-spin absolute w-40 h-40 sm:w-48 sm:h-48 rounded-full border border-dashed border-[#E8EE26]/35" />
+                  <div className="absolute w-28 h-28 sm:w-34 sm:h-34 rounded-full border border-[#ECE8DC]/20" />
+                  <MonogramAJ className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 text-[#E8EE26] transition-transform duration-500 group-hover:scale-110" />
+                </div>
+
+                {/* Core Domains Grid */}
+                <div className="grid grid-cols-2 gap-2.5 pt-2">
+                  {[
+                    { label: 'MERN Stack', sub: 'React · Node · MongoDB' },
+                    { label: 'Python & AI', sub: 'Django · FastAPI · LLMs' },
+                    { label: 'Real-Time', sub: 'WebRTC · Socket.IO' },
+                    { label: 'Cloud & APIs', sub: 'REST · Webhooks · Vercel' },
+                  ].map((item) => (
+                    <div
+                      key={item.label}
+                      className="rounded-lg border border-[#ECE8DC]/15 bg-[#102E6A]/45 p-3 hover:border-[#E8EE26]/50 transition-colors"
+                    >
+                      <p className="type-mono text-[0.68rem] text-[#E8EE26] font-medium uppercase">
+                        {item.label}
+                      </p>
+                      <p className="type-body text-[0.72rem] text-[#ECE8DC]/75 mt-0.5">
+                        {item.sub}
+                      </p>
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Ragged paper tear: Cobalt → Canvas (adapts to Light/Dark mode!) */}
-        <TornEdge topColor="#2B5B9E" bottomColor={creamTearHex} />
+        {/* Ragged paper tear: Deep Cobalt → Canvas */}
+        <TornEdge topColor="#0B1938" bottomColor={creamTearHex} />
 
         {/* ═══════════════════════════════════════════════════════════
-            ABOUT ME — Pinned Portrait Spread + Recruiter Summary
+            ABOUT ME — Clean Typographic Intro + 4-Chapter Index (No Portrait)
             ═══════════════════════════════════════════════════════════ */}
         <section
           id="about"
           data-theme="cream"
           className="relative theme-canvas overflow-x-clip"
         >
-          <div
-            data-portrait-pin
-            className="min-h-[78svh] md:min-h-[92svh] w-full flex flex-col items-center justify-center px-3 sm:px-6 md:px-10 relative overflow-hidden"
-          >
-            <div className="relative w-full max-w-[1440px] flex items-center justify-center gap-1.5 sm:gap-2 md:gap-0">
-              <span
-                data-portrait-left
-                aria-hidden="true"
-                className="type-display text-[#E22B23] text-[clamp(2rem,10.8vw,12rem)] leading-none select-none z-20 md:-mr-[1.5vw] pointer-events-none"
-              >
-                {PROFILE.firstName}
-              </span>
-
-              <div
-                data-portrait-frame
-                className="relative z-10 w-[44vw] sm:w-[40vw] md:w-[33vw] max-w-[410px] aspect-[4/5] border border-[#E22B23] bg-[#24323F] overflow-hidden shadow-[0_24px_70px_rgba(16,46,106,0.18)] shrink-0"
-              >
-                <img
-                  src="/images/ajay-portrait.webp"
-                  width={900}
-                  height={900}
-                  alt="Portrait of Ajay Jadhav"
-                  loading="lazy"
-                  decoding="async"
-                  className="w-full h-full object-cover object-top"
-                  style={{ filter: 'contrast(1.04) saturate(1.03)' }}
-                />
-                <div
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-24"
-                  style={{
-                    background:
-                      'linear-gradient(to top, rgba(17,17,17,0.75) 0%, rgba(17,17,17,0.0) 100%)',
-                  }}
-                />
-                <div className="absolute bottom-2.5 left-2.5 right-2.5 sm:bottom-3 sm:left-3 sm:right-3 flex flex-wrap items-center justify-between gap-1 text-[#ECE8DC] type-mono text-[0.52rem] sm:text-[0.62rem] uppercase">
-                  <span>B.Tech CSD · MIT</span>
-                  <span>June 2027</span>
-                </div>
-              </div>
-
-              <span
-                data-portrait-right
-                aria-hidden="true"
-                className="type-display text-[#E22B23] text-[clamp(2rem,10.8vw,12rem)] leading-none select-none z-20 md:-ml-[1.5vw] pointer-events-none"
-              >
-                {PROFILE.lastName}
-              </span>
-            </div>
-
-            <p
-              data-portrait-caption
-              className="mt-8 md:mt-10 type-accent text-xl sm:text-2xl md:text-3xl theme-heading text-center max-w-[44ch]"
-            >
-              Full-stack engineering, AI workflows, and real-time architecture built for scale.
-            </p>
-          </div>
-
           {/* Recruiter Summary + 4-Chapter Index */}
-          <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-14 pb-20 md:pb-28 pt-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start border-t theme-border">
+          <div className="max-w-[1440px] mx-auto px-5 md:px-10 lg:px-14 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             <div className="lg:col-span-7 space-y-6" data-reveal-block>
               <p className="type-accent text-2xl text-[#E22B23]">About Me</p>
               <p className="type-body text-xl md:text-2xl leading-[1.4]">

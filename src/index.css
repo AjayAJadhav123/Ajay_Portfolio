@@ -124,6 +124,72 @@ html[data-color-scheme='dark'] {
   animation: status-pulse 2.1s ease-in-out infinite;
 }
 
+/* ─── Hero Abstract Background & GPU-Friendly Mobile Scroll Reveals ─── */
+@keyframes hero-orb-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(18px, -14px, 0) scale(1.06);
+  }
+}
+
+@keyframes hero-ring-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-orb-drift {
+  animation: hero-orb-drift 12s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-ring-spin {
+  animation: hero-ring-spin 36s linear infinite;
+  will-change: transform;
+}
+
+.hero-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(236, 232, 220, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(236, 232, 220, 0.085) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 45%, black 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 78% at 50% 45%, black 35%, transparent 100%);
+}
+
+/* Staggered IntersectionObserver reveal for smooth mobile & desktop entry */
+.hero-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.65s var(--ease-out-expo),
+    transform 0.65s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.hero-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-orb-drift,
+  .hero-ring-spin {
+    animation: none !important;
+  }
+  .hero-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 /* Swatch themes for seamless dynamic nav switching */
 [data-theme='blue'] {
   --bg: var(--swatch-cobalt);
