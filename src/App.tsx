@@ -1565,7 +1565,7 @@ export default function App() {
                     <span className="type-nav font-bold tracking-wider">WHATSAPP ME</span>
                   </span>
                   <span className="type-mono text-[0.62rem] uppercase text-white/90 shrink-0">
-                    Direct HR Chat ↗
+                    Direct Chat ↗
                   </span>
                 </a>
 
