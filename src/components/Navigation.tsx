@@ -96,7 +96,9 @@ export function Navigation({
     <>
       {/* Fixed Editorial Bar with Theme Toggle & Dynamic Band Ink */}
       <header
-        className={`fixed top-0 inset-x-0 z-[105] transition-colors duration-300 pointer-events-none ${navInk}`}
+        className={`fixed top-0 inset-x-0 z-[105] transition-colors duration-300 pointer-events-none ${
+          menuOpen ? '' : 'backdrop-blur-[6px]'
+        } ${navInk}`}
         style={{ background: navBgStyle }}
         data-theme-current={theme}
       >

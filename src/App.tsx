@@ -250,7 +250,8 @@ export default function App() {
       lenis = new Lenis({
         lerp: 0.085,
         smoothWheel: true,
-        touchMultiplier: 1.5,
+        syncTouch: false,
+        touchMultiplier: 1.2,
       });
       lenisRef.current = lenis;
       if (!entered) {
@@ -408,29 +409,23 @@ export default function App() {
     };
   }, []);
 
-  /* Unified Mobile-First IntersectionObserver Scroll Reveals (Hero + All Sections) with Failsafe */
+  /* Unified Mobile-First IntersectionObserver + MutationObserver Scroll Reveals */
   useEffect(() => {
-    if (!entered) return;
-    window.setTimeout(() => ScrollTrigger.refresh(), 140);
-
-    const heroTargets = Array.from(document.querySelectorAll<HTMLElement>('.hero-reveal'));
-    const sectionTargets = Array.from(
-      document.querySelectorAll<HTMLElement>('[data-reveal-block]')
-    );
-
-    sectionTargets.forEach((el, idx) => {
-      el.classList.add('scroll-reveal');
-      el.style.setProperty('--stagger-delay', `${(idx % 3) * 70}ms`);
-    });
-
-    const allTargets = [...heroTargets, ...sectionTargets];
-    if (!allTargets.length) return;
-
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const rootEl = document.documentElement;
+
     if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      allTargets.forEach((el) => el.classList.add('is-visible'));
+      rootEl.classList.remove('anim-ready');
+      document
+        .querySelectorAll<HTMLElement>('.hero-reveal, [data-reveal-block], [data-reveal-chip]')
+        .forEach((el) => el.classList.add('is-visible'));
       return;
     }
+
+    rootEl.classList.add('anim-ready');
+    if (!entered) return;
+
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 140);
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -441,19 +436,94 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
+      { threshold: 0.06, rootMargin: '0px 0px -24px 0px' }
     );
 
-    allTargets.forEach((el) => observer.observe(el));
+    const computeStaggerDelay = (el: HTMLElement, attr: string, stepMs: number, maxSteps: number) => {
+      if (el.dataset.stagger !== undefined) {
+        const parsed = Number(el.dataset.stagger);
+        if (!Number.isNaN(parsed)) return `${Math.min(parsed, maxSteps) * stepMs}ms`;
+      }
+      const parent = el.parentElement;
+      if (!parent) return '0ms';
+      const siblings = Array.from(parent.children).filter((c) => c.hasAttribute(attr));
+      const localIdx = siblings.indexOf(el);
+      return `${Math.max(0, Math.min(localIdx, maxSteps)) * stepMs}ms`;
+    };
 
-    // Safety fallback: never leave content hidden if an intersection event is missed
+    const registerTarget = (el: HTMLElement) => {
+      if (el.dataset.revealInit === '1') return;
+      el.dataset.revealInit = '1';
+
+      if (el.hasAttribute('data-reveal-block') || el.hasAttribute('data-tl-item')) {
+        el.classList.add('scroll-reveal');
+        const attr = el.hasAttribute('data-tl-item') ? 'data-tl-item' : 'data-reveal-block';
+        el.style.setProperty(
+          '--stagger-delay',
+          computeStaggerDelay(el, attr, 80, 5)
+        );
+      } else if (el.hasAttribute('data-reveal-chip')) {
+        el.classList.add('scroll-reveal-chip');
+        el.style.setProperty(
+          '--stagger-delay',
+          computeStaggerDelay(el, 'data-reveal-chip', 32, 10)
+        );
+      }
+
+      const rect = el.getBoundingClientRect();
+      // Reveal immediately only if already inside the viewport (keeps below-fold ready to animate on scroll)
+      if (rect.top < window.innerHeight * 0.96 && rect.bottom > 0) {
+        requestAnimationFrame(() => el.classList.add('is-visible'));
+      } else {
+        observer.observe(el);
+      }
+    };
+
+    const scanTargets = () => {
+      document
+        .querySelectorAll<HTMLElement>(
+          '.hero-reveal, [data-reveal-block], [data-reveal-chip], [data-tl-item]'
+        )
+        .forEach(registerTarget);
+    };
+
+    scanTargets();
+
+    // Watch dynamic filter/tab mounts (e.g. Skills matrix filters) so new cards animate smoothly
+    const mutationObserver = new MutationObserver(() => {
+      scanTargets();
+    });
+    if (rootRef.current) {
+      mutationObserver.observe(rootRef.current, { childList: true, subtree: true });
+    }
+
+    // Ensure elements scrolled completely past during fast anchor jumps never stay hidden
+    const revealPassedElements = () => {
+      const vh = window.innerHeight;
+      document
+        .querySelectorAll<HTMLElement>('.scroll-reveal:not(.is-visible), .scroll-reveal-chip:not(.is-visible)')
+        .forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom < 0 || rect.top < vh * 0.96) {
+            el.classList.add('is-visible');
+            observer.unobserve(el);
+          }
+        });
+    };
+
+    window.addEventListener('scroll', revealPassedElements, { passive: true });
+
+    // Safety fallback for Hero targets so above-the-fold CTA is never delayed past 1.2s
     const safetyTimer = window.setTimeout(() => {
-      heroTargets.forEach((el) => el.classList.add('is-visible'));
-    }, 1400);
+      document.querySelectorAll<HTMLElement>('.hero-reveal').forEach((el) => el.classList.add('is-visible'));
+    }, 1200);
 
     return () => {
-      observer.disconnect();
+      clearTimeout(refreshTimer);
       clearTimeout(safetyTimer);
+      observer.disconnect();
+      mutationObserver.disconnect();
+      window.removeEventListener('scroll', revealPassedElements);
     };
   }, [entered]);
 
@@ -532,14 +602,14 @@ export default function App() {
                 className="hero-reveal space-y-3"
                 style={{ ['--reveal-delay' as string]: '110ms' }}
               >
-                <h1 className="type-display leading-[0.84] tracking-[-0.025em] break-words">
+                <h1 className="type-display leading-[1.06] tracking-[-0.02em] break-words">
                   <span className="block text-[clamp(2.85rem,8.4vw,6.8rem)]">
                     <span className="text-[#E8EE26]">BUILDING</span>{' '}
                     <span className="font-normal italic font-serif lowercase text-[#ECE8DC] tracking-normal">
                       ideas.
                     </span>
                   </span>
-                  <span className="block md:pl-10 lg:pl-14 text-[clamp(2.65rem,7.8vw,6.4rem)] mt-1">
+                  <span className="block md:pl-10 lg:pl-14 text-[clamp(2.65rem,7.8vw,6.4rem)] mt-2">
                     <span className="hero-gradient-text">ENGINEERING</span>{' '}
                     <span className="text-[#ECE8DC] underline decoration-[#E22B23] decoration-4 underline-offset-8">
                       INTELLIGENCE.
@@ -714,6 +784,7 @@ export default function App() {
                 {PROFILE.summaryBullets.map((item) => (
                   <li
                     key={item}
+                    data-reveal-chip
                     className="flex items-start gap-2.5 type-body text-sm md:text-base theme-muted"
                   >
                     <span className="w-2 h-2 bg-[#E22B23] mt-2 shrink-0 rotate-45" />
@@ -728,6 +799,7 @@ export default function App() {
                 <button
                   key={chap.label}
                   type="button"
+                  data-reveal-block
                   onClick={() => handleNavigate(chap.target)}
                   onMouseEnter={() => ambientAudio.tick()}
                   className="hover-dim-item group flex items-baseline justify-between gap-4 py-5 text-left cursor-pointer"
@@ -797,7 +869,10 @@ export default function App() {
           className="relative theme-canvas px-4 sm:px-6 md:px-10 lg:px-14 py-14 md:py-20 overflow-x-clip"
         >
           <div className="max-w-[1440px] mx-auto space-y-12 md:space-y-16">
-            <div className="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-5">
+            <div
+              data-reveal-block
+              className="flex flex-wrap items-end justify-between gap-4 border-b theme-border pb-5"
+            >
               <div>
                 <span className="type-accent text-xl md:text-2xl text-[#E22B23]">
                   03 · Real Live Deployments
@@ -878,7 +953,7 @@ export default function App() {
                         </div>
 
                         <div>
-                          <h3 className="type-display text-4xl sm:text-5xl theme-heading leading-[0.88] group-hover:text-[#E22B23] transition-colors">
+                          <h3 className="type-display text-4xl sm:text-5xl theme-heading leading-[1.06] group-hover:text-[#E22B23] transition-colors">
                             {project.titleTop} {project.titleBottom}
                           </h3>
                           <p className="type-body text-sm sm:text-base theme-muted mt-2.5 leading-relaxed">
@@ -912,7 +987,10 @@ export default function App() {
             </div>
 
             {/* Interactive QuickShow Concurrency Demo preserved below the card grid */}
-            <div className="rounded-2xl overflow-hidden border theme-border theme-surface p-5 sm:p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center">
+            <div
+              data-reveal-block
+              className="rounded-2xl overflow-hidden border theme-border theme-surface p-5 sm:p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center"
+            >
               <div className="lg:col-span-5 space-y-3">
                 <span className="type-mono text-[0.68rem] uppercase text-[#E22B23]">
                   Interactive Engineering Demo
@@ -1159,7 +1237,10 @@ export default function App() {
             className="relative bg-[#E22B23] text-[#ECE8DC] px-4 sm:px-6 md:px-10 lg:px-14 pb-24 pt-12 border-t border-[#ECE8DC]/20 overflow-x-clip"
           >
             <div className="max-w-[1440px] mx-auto">
-              <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
+              <div
+                data-reveal-block
+                className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16"
+              >
                 <div>
                   <p className="type-accent text-2xl text-[#ECE8DC]">
                     Verified Credentials
@@ -1198,7 +1279,7 @@ export default function App() {
                         <p className="type-accent text-lg text-[#ECE8DC]/85 leading-snug">
                           {cert.issuer}
                         </p>
-                        <h3 className="type-display text-2xl sm:text-[1.8rem] text-[#E8EE26] leading-[0.95] mt-1">
+                        <h3 className="type-display text-2xl sm:text-[1.72rem] text-[#E8EE26] leading-[1.16] mt-1.5">
                           {cert.title}
                         </h3>
                       </div>
@@ -1247,7 +1328,10 @@ export default function App() {
             className="relative theme-canvas px-4 sm:px-6 md:px-10 lg:px-14 py-14 md:py-20 overflow-x-clip border-b theme-border"
           >
             <div className="max-w-[1440px] mx-auto space-y-12">
-              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b theme-border pb-6">
+              <div
+                data-reveal-block
+                className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b theme-border pb-6"
+              >
                 <div>
                   <span className="inline-flex items-center gap-2 type-accent text-xl md:text-2xl text-[#E22B23]">
                     <Layers className="w-5 h-5" /> Engineering Playbook
@@ -1291,7 +1375,7 @@ export default function App() {
                             {pillar.index} · {pillar.projectRef}
                           </span>
                           <h3
-                            className={`type-display text-2xl sm:text-3xl leading-[0.94] ${
+                            className={`type-display text-2xl sm:text-3xl leading-[1.12] ${
                               isSelected ? 'text-[#E8EE26]' : 'theme-heading'
                             }`}
                           >
@@ -1416,7 +1500,7 @@ export default function App() {
         >
           <div className="max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
             {/* Left Heading + Direct Channels */}
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-6 space-y-6" data-reveal-block>
               <div>
                 <p className="type-accent text-2xl text-[#ECE8DC]">Get in Touch</p>
                 <h2 className="type-display type-240 text-[#E8EE26] mt-1 optical-trim">
@@ -1469,6 +1553,7 @@ export default function App() {
 
               <div className="flex flex-wrap gap-3 pt-2">
                 <a
+                  data-reveal-chip
                   href={PROFILE.links.github}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1477,6 +1562,7 @@ export default function App() {
                   <Github className="w-4 h-4" /> GitHub
                 </a>
                 <a
+                  data-reveal-chip
                   href={PROFILE.links.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1485,6 +1571,7 @@ export default function App() {
                   <Linkedin className="w-4 h-4" /> LinkedIn
                 </a>
                 <a
+                  data-reveal-chip
                   href={PROFILE.links.leetcode}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1493,6 +1580,7 @@ export default function App() {
                   <LeetCodeIcon className="w-4 h-4" /> LeetCode
                 </a>
                 <a
+                  data-reveal-chip
                   href={PROFILE.links.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1504,7 +1592,10 @@ export default function App() {
             </div>
 
             {/* Right Honest Mailto Contact Form */}
-            <div className="lg:col-span-6 bg-[#111111] border-2 border-[#E8EE26] p-4 sm:p-6 md:p-8 space-y-5 shadow-[0_24px_70px_rgba(10,18,40,0.38)] min-w-0">
+            <div
+              data-reveal-block
+              className="lg:col-span-6 bg-[#111111] border-2 border-[#E8EE26] p-4 sm:p-6 md:p-8 space-y-5 shadow-[0_24px_70px_rgba(10,18,40,0.38)] min-w-0"
+            >
               <div className="flex items-center justify-between gap-2 border-b border-[#ECE8DC]/15 pb-3">
                 <span className="type-mono text-[0.7rem] uppercase text-[#E8EE26]">
                   Send a Message
@@ -1621,6 +1712,7 @@ export default function App() {
 
           <div
             data-footer-title-trigger
+            data-reveal-block
             className="relative z-10 max-w-[1440px] w-full mx-auto text-center space-y-4"
           >
             <p className="type-accent text-xl sm:text-2xl md:text-3xl text-[#ECE8DC]">
@@ -1651,7 +1743,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="relative z-10 max-w-[1440px] w-full mx-auto pt-20 md:pt-28">
+          <div data-reveal-block className="relative z-10 max-w-[1440px] w-full mx-auto pt-20 md:pt-28">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end pb-10 border-b border-[#ECE8DC]/30">
               <div className="md:col-span-3 flex items-center gap-4">
                 <button

@@ -162,36 +162,53 @@ html[data-color-scheme='dark'] {
   mask-image: radial-gradient(ellipse 85% 78% at 50% 45%, black 35%, transparent 100%);
 }
 
-/* Staggered IntersectionObserver reveal for smooth mobile & desktop entry */
-.hero-reveal {
+/* Staggered reveal animations — only hide pre-reveal when JS `.anim-ready` is active (fallback-safe) */
+html.anim-ready .hero-reveal {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
+  transform: translate3d(0, 24px, 0);
   transition:
-    opacity 0.65s var(--ease-out-expo),
-    transform 0.65s var(--ease-out-expo);
+    opacity 0.68s var(--ease-out-expo),
+    transform 0.68s var(--ease-out-expo);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
 
-.hero-reveal.is-visible {
+html.anim-ready .hero-reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  will-change: auto;
 }
 
-/* Unified IntersectionObserver scroll reveals across all sections (mobile-first) */
-.scroll-reveal {
+/* Unified GPU-composited scroll reveals across all sections (mobile-first) */
+html.anim-ready .scroll-reveal {
   opacity: 0;
-  transform: translate3d(0, 26px, 0);
+  transform: translate3d(0, 28px, 0) scale(0.988);
   transition:
-    opacity 0.65s var(--ease-out-expo),
-    transform 0.65s var(--ease-out-expo);
+    opacity 0.68s var(--ease-out-expo),
+    transform 0.68s var(--ease-out-expo);
   transition-delay: var(--stagger-delay, 0ms);
   will-change: opacity, transform;
 }
 
-.scroll-reveal.is-visible {
+html.anim-ready .scroll-reveal.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+/* Lightweight staggered reveal for skill badges, pills & list items */
+html.anim-ready .scroll-reveal-chip {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0) scale(0.96);
+  transition:
+    opacity 0.48s var(--ease-out-expo),
+    transform 0.48s var(--ease-out-expo);
+  transition-delay: var(--stagger-delay, 0ms);
+}
+
+html.anim-ready .scroll-reveal-chip.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .hero-gradient-text {
@@ -203,11 +220,16 @@ html[data-color-scheme='dark'] {
 
 @media (prefers-reduced-motion: reduce) {
   .hero-orb-drift,
-  .hero-ring-spin {
+  .hero-ring-spin,
+  .status-dot-pulse {
     animation: none !important;
   }
+  html.anim-ready .hero-reveal,
+  html.anim-ready .scroll-reveal,
+  html.anim-ready .scroll-reveal-chip,
   .hero-reveal,
-  .scroll-reveal {
+  .scroll-reveal,
+  .scroll-reveal-chip {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
@@ -305,43 +327,45 @@ body {
   background-size: 220px 220px;
 }
 
-/* ─── Typography scale matching reference optical trim ─── */
-.type-display {
-  font-family: var(--font-display);
-  font-weight: 900;
-  text-transform: uppercase;
-  line-height: 0.82;
-  letter-spacing: -0.025em;
-  word-spacing: 0.05em;
-  font-feature-settings: 'ss01' on, 'kern' on;
-}
+/* ─── Typography scale matching reference optical trim (layered so Tailwind leading-* utilities work) ─── */
+@layer components {
+  .type-display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 1.04;
+    letter-spacing: -0.02em;
+    word-spacing: 0.05em;
+    font-feature-settings: 'ss01' on, 'kern' on;
+  }
 
-.type-display em {
-  font-family: var(--font-accent);
-  font-style: italic;
-  font-weight: 600;
-  text-transform: none;
-  letter-spacing: -0.01em;
-}
+  .type-display em {
+    font-family: var(--font-accent);
+    font-style: italic;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: -0.01em;
+  }
 
-.type-420 {
-  font-size: clamp(3.3rem, 15.5vw, 18.5rem);
-  line-height: 0.78;
-}
+  .type-420 {
+    font-size: clamp(3.3rem, 15.5vw, 18.5rem);
+    line-height: 0.84;
+  }
 
-.type-280 {
-  font-size: clamp(2.65rem, 11vw, 12.2rem);
-  line-height: 0.8;
-}
+  .type-280 {
+    font-size: clamp(2.65rem, 11vw, 12.2rem);
+    line-height: 0.88;
+  }
 
-.type-240 {
-  font-size: clamp(2.35rem, 8.8vw, 9.6rem);
-  line-height: 0.82;
-}
+  .type-240 {
+    font-size: clamp(2.35rem, 8.8vw, 9.6rem);
+    line-height: 0.94;
+  }
 
-.type-120 {
-  font-size: clamp(1.95rem, 5.5vw, 5.8rem);
-  line-height: 0.86;
+  .type-120 {
+    font-size: clamp(1.95rem, 5.5vw, 5.8rem);
+    line-height: 0.96;
+  }
 }
 
 .type-accent {

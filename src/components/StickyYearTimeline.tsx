@@ -83,7 +83,8 @@ export function StickyYearTimeline() {
         {EDUCATION.map((ed) => (
           <div
             key={ed.degree}
-            className="min-w-0 border theme-border p-5 md:p-6 theme-surface flex flex-col justify-between gap-4"
+            data-reveal-block
+            className="min-w-0 border theme-border p-5 md:p-6 theme-surface flex flex-col justify-between gap-4 transition-transform duration-300 hover:-translate-y-1"
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <span className="type-mono text-[0.68rem] uppercase text-[#E22B23]">
@@ -94,7 +95,7 @@ export function StickyYearTimeline() {
               </span>
             </div>
             <div>
-              <h3 className="type-display text-[clamp(1.6rem,2.6vw,2.15rem)] theme-heading leading-[0.94] break-words">
+              <h3 className="type-display text-[clamp(1.6rem,2.6vw,2.15rem)] theme-heading leading-[1.14] break-words">
                 {ed.degree}
               </h3>
               <p className="type-body text-sm theme-muted mt-2">{ed.school}</p>
@@ -170,7 +171,7 @@ export function StickyYearTimeline() {
                   )}
                 </div>
 
-                <h3 className="type-display theme-heading text-[clamp(1.9rem,4.4vw,3.9rem)] leading-[0.9] mb-2 break-words">
+                <h3 className="type-display theme-heading text-[clamp(1.9rem,4.4vw,3.9rem)] leading-[1.12] mb-2 break-words">
                   <SplitWords text={entry.title} />
                 </h3>
 
