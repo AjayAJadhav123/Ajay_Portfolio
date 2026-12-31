@@ -1,75 +1,37 @@
-import { useCallback, useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import {
-  Activity,
   ArrowLeft,
   BarChart3,
-  Calendar,
+  CheckCircle2,
   ExternalLink,
-  FileText,
   FolderGit2,
+  Info,
   Lock,
   LogOut,
-  Mail,
   Menu,
   MessageSquare,
   Moon,
-  RefreshCw,
   ShieldCheck,
   Sun,
-  Users,
   X,
 } from 'lucide-react';
-import type { ColorScheme } from '../data/portfolio';
+import { PROFILE, PROJECTS, type ColorScheme } from '../data/portfolio';
+import { getAnalyticsConsent, isAnalyticsConfigured } from '../utils/analytics';
 
-type DateRangeKey = 'today' | '7d' | '30d' | 'all';
 type NavTab = 'overview' | 'projects' | 'contacts' | 'setup';
 
-interface AnalyticsSummary {
-  totalVisitors: number;
-  uniqueVisitors: number;
-  totalPageViews: number;
-  resumeClicks: number;
-  whatsappClicks: number;
-  emailClicks: number;
-  phoneClicks: number;
-  linkedinClicks: number;
-  githubProfileClicks: number;
-  leetcodeClicks: number;
-  contactFormSubmissions: number;
-  sectionEngagements: number;
-}
-
-interface TrendPoint {
-  x: string;
-  y: number;
-}
-
-interface ProjectMetric {
-  name: string;
-  liveDemo: number;
-  github: number;
-  total: number;
-}
-
-interface StatsResponse {
-  configured: boolean;
-  missingEnvVars?: string[];
-  message?: string;
-  error?: string;
-  range?: DateRangeKey;
-  summary?: AnalyticsSummary;
-  trends?: {
-    pageviews: TrendPoint[];
-    visitors: TrendPoint[];
-  };
-  projects?: ProjectMetric[];
-}
-
-const DATE_FILTERS: { key: DateRangeKey; label: string }[] = [
-  { key: 'today', label: 'Today' },
-  { key: '7d', label: 'Last 7 Days' },
-  { key: '30d', label: 'Last 30 Days' },
-  { key: 'all', label: 'All Time' },
+const TRACKED_EVENTS = [
+  { event: 'whatsapp_click', desc: 'Hero, Contact & Floating FAB WhatsApp clicks' },
+  { event: 'email_click', desc: 'Direct mailto link & copy-email interactions' },
+  { event: 'phone_click', desc: 'Direct telephone link clicks' },
+  { event: 'resume_download', desc: 'Resume modal & download button clicks' },
+  { event: 'github_profile_click', desc: 'Hero, Contact, Menu & GitHub section links' },
+  { event: 'linkedin_click', desc: 'Hero, Contact & Menu LinkedIn links' },
+  { event: 'leetcode_click', desc: 'Hero, Contact & Menu LeetCode links' },
+  { event: 'project_live_demo_click', desc: 'Project Live Demo clicks with project_id/name' },
+  { event: 'project_github_click', desc: 'Project source code clicks with project_id/name' },
+  { event: 'contact_form_submit', desc: 'Inline & modal contact form submissions' },
+  { event: 'section_engagement', desc: 'Viewport section reads across all 9 sections' },
 ];
 
 export default function AnalyticsDashboard() {
@@ -88,9 +50,15 @@ export default function AnalyticsDashboard() {
 
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
   const [sidebarOpen, setSidebarOpen] = useState(false);
-  const [range, setRange] = useState<DateRangeKey>('7d');
-  const [statsLoading, setStatsLoading] = useState(false);
-  const [stats, setStats] = useState<StatsResponse | null>(null);
+
+  const websiteId = import.meta.env.VITE_UMAMI_WEBSITE_ID?.trim() || '';
+  const scriptUrl =
+    import.meta.env.VITE_UMAMI_SCRIPT_URL?.trim() || 'https://cloud.umami.is/script.js';
+  const umamiCloudUrl = websiteId
+    ? `https://cloud.umami.is/websites/${websiteId}`
+    : 'https://cloud.umami.is/';
+  const trackerConfigured = isAnalyticsConfigured();
+  const visitorConsent = getAnalyticsConsent();
 
   useEffect(() => {
     document.documentElement.dataset.colorScheme = colorScheme;
@@ -137,34 +105,6 @@ export default function AnalyticsDashboard() {
     checkSession();
   }, [checkSession]);
 
-  const loadStats = useCallback(async (selectedRange: DateRangeKey) => {
-    setStatsLoading(true);
-    try {
-      const res = await fetch(`/api/analytics-stats?range=${selectedRange}`, {
-        credentials: 'include',
-      });
-      if (res.status === 401) {
-        setAuthenticated(false);
-        return;
-      }
-      const data = (await res.json()) as StatsResponse;
-      setStats(data);
-    } catch {
-      setStats({
-        configured: false,
-        error: 'Unable to reach /api/analytics-stats. Deploy on Vercel or run with `vercel dev`.',
-      });
-    } finally {
-      setStatsLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (authenticated) {
-      loadStats(range);
-    }
-  }, [authenticated, range, loadStats]);
-
   const handleLogin = async (e: FormEvent) => {
     e.preventDefault();
     setAuthError(null);
@@ -193,29 +133,7 @@ export default function AnalyticsDashboard() {
   const handleLogout = async () => {
     await fetch('/api/analytics-auth', { method: 'DELETE', credentials: 'include' }).catch(() => {});
     setAuthenticated(false);
-    setStats(null);
   };
-
-  const summary = stats?.summary;
-  const projects = stats?.projects || [];
-  const pageviews = stats?.trends?.pageviews || [];
-  const visitors = stats?.trends?.visitors || [];
-
-  const contactMethods = useMemo(() => {
-    if (!summary) return [];
-    return [
-      { label: 'WhatsApp', count: summary.whatsappClicks, color: '#25D366' },
-      { label: 'Email', count: summary.emailClicks, color: '#E8EE26' },
-      { label: 'Contact Form', count: summary.contactFormSubmissions, color: '#38BDF8' },
-      { label: 'Phone', count: summary.phoneClicks, color: '#A78BFA' },
-      { label: 'LinkedIn', count: summary.linkedinClicks, color: '#0A66C2' },
-      { label: 'GitHub', count: summary.githubProfileClicks, color: '#E22B23' },
-      { label: 'LeetCode', count: summary.leetcodeClicks, color: '#FFA116' },
-    ].sort((a, b) => b.count - a.count);
-  }, [summary]);
-
-  const topContact = contactMethods[0] && contactMethods[0].count > 0 ? contactMethods[0] : null;
-  const topProject = projects[0] && projects[0].total > 0 ? projects[0] : null;
 
   if (!authChecked) {
     return (
@@ -250,8 +168,8 @@ export default function AnalyticsDashboard() {
               PORTFOLIO <span className="text-[#E8EE26]">ANALYTICS</span>
             </h1>
             <p className="type-body text-sm text-[#ECE8DC]/75 mt-2">
-              Protected owner dashboard backed by Umami Analytics API. Zero visitor PII or IP
-              addresses are stored or displayed.
+              Protected owner dashboard powered by Umami Free Cloud tracking. Zero visitor PII or
+              IP addresses are stored or displayed.
             </p>
           </div>
 
@@ -299,7 +217,7 @@ export default function AnalyticsDashboard() {
     );
   }
 
-  /* ─── Authenticated Analytics Dashboard ─── */
+  /* ─── Authenticated Analytics Dashboard (Umami Free Cloud Plan) ─── */
   return (
     <div className="min-h-screen theme-canvas flex flex-col lg:flex-row">
       {/* Mobile Header */}
@@ -313,9 +231,7 @@ export default function AnalyticsDashboard() {
           >
             <Menu className="w-4 h-4" />
           </button>
-          <span className="type-display text-2xl theme-heading leading-none">
-            ANALYTICS
-          </span>
+          <span className="type-display text-2xl theme-heading leading-none">ANALYTICS</span>
         </div>
         <div className="flex items-center gap-2">
           <button
@@ -347,7 +263,7 @@ export default function AnalyticsDashboard() {
           <div className="flex items-center justify-between">
             <div>
               <p className="type-mono text-[0.64rem] uppercase text-[#E8EE26]">
-                Ajay Jadhav
+                {PROFILE.fullName}
               </p>
               <h2 className="type-display text-3xl text-[#ECE8DC] leading-none mt-1">
                 ANALYTICS
@@ -425,358 +341,181 @@ export default function AnalyticsDashboard() {
 
       {/* Main Content */}
       <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-10 space-y-6">
-        {/* Top Bar with Date Range Filters */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b theme-border pb-5">
           <div>
             <p className="type-mono text-[0.66rem] uppercase text-[#E22B23]">
-              Real-Time Telemetry · Cookie-less Umami Proxy
+              Umami Free Cloud Plan · Cookie-less Telemetry
             </p>
-            <h1 className="type-display text-3xl sm:text-4xl theme-heading leading-none mt-1">
+            <h1 className="type-display text-3xl sm:text-4xl theme-heading leading-[1.08] mt-1">
               RECRUITER &amp; VISITOR INSIGHTS
             </h1>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1 border theme-border rounded-lg p-1 theme-surface">
-              <Calendar className="w-3.5 h-3.5 theme-muted ml-2 mr-1" />
-              {DATE_FILTERS.map((f) => (
-                <button
-                  key={f.key}
-                  type="button"
-                  onClick={() => setRange(f.key)}
-                  className={`px-2.5 py-1.5 rounded-md type-mono text-[0.66rem] uppercase transition-colors cursor-pointer ${
-                    range === f.key
-                      ? 'bg-[#102E6A] text-[#E8EE26] font-semibold'
-                      : 'theme-muted hover:text-[#E22B23]'
-                  }`}
-                >
-                  {f.label}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => loadStats(range)}
-              disabled={statsLoading}
-              aria-label="Refresh stats"
-              className="p-2.5 border theme-border rounded-lg theme-surface theme-heading hover:border-[#E22B23] cursor-pointer disabled:opacity-50"
-            >
-              <RefreshCw className={`w-4 h-4 ${statsLoading ? 'animate-spin' : ''}`} />
-            </button>
-          </div>
+          <a
+            href={umamiCloudUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-[#E8EE26] text-[#111111] px-5 py-3 rounded-lg type-nav text-xs font-bold hover:bg-[#102E6A] hover:text-[#ECE8DC] transition-colors shrink-0"
+          >
+            OPEN UMAMI CLOUD DASHBOARD <ExternalLink className="w-4 h-4" />
+          </a>
         </div>
 
-        {/* Unconfigured Provider Notice (Honest, Zero Fake Data) */}
-        {stats && !stats.configured && (
-          <div className="rounded-xl border-2 border-[#E22B23] theme-surface p-6 space-y-4">
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="w-6 h-6 text-[#E22B23] shrink-0 mt-0.5" />
-              <div className="space-y-1">
-                <h2 className="type-display text-2xl theme-heading leading-[1.15]">
-                  ANALYTICS PROVIDER CREDENTIALS REQUIRED
-                </h2>
-                <p className="type-body text-sm theme-muted">
-                  {stats.error ||
-                    stats.message ||
-                    'Add your Umami credentials in Vercel Environment Variables to populate real metrics.'}
-                </p>
-              </div>
+        {/* Honest Umami Free Plan Notice (Zero Fake Metrics or Dummy Charts) */}
+        <section className="rounded-xl border-2 border-[#E8EE26]/80 bg-[#102E6A] text-[#ECE8DC] p-5 sm:p-6 space-y-4">
+          <div className="flex items-start gap-3">
+            <Info className="w-5 h-5 text-[#E8EE26] shrink-0 mt-0.5" />
+            <div className="space-y-1.5">
+              <h2 className="type-display text-2xl text-[#E8EE26] leading-[1.15]">
+                VIEW LIVE VISITOR &amp; EVENT METRICS IN UMAMI CLOUD
+              </h2>
+              <p className="type-body text-sm text-[#ECE8DC]/90 leading-relaxed max-w-[78ch]">
+                Embedded API statistics and time-series queries require Umami API access (Umami
+                Pro or self-hosted). On the <strong>Umami Free Cloud plan</strong>, your portfolio
+                sends real page views and custom events directly via{' '}
+                <code className="text-[#E8EE26]">{scriptUrl}</code>, and all live visitor counts,
+                trends, and event breakdowns are displayed inside your Umami Cloud dashboard.
+              </p>
             </div>
-            {stats.missingEnvVars && stats.missingEnvVars.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {stats.missingEnvVars.map((envName) => (
-                  <code
-                    key={envName}
-                    className="type-mono text-xs px-2.5 py-1 rounded border theme-border text-[#E22B23]"
-                  >
-                    {envName}
-                  </code>
-                ))}
-              </div>
-            )}
           </div>
-        )}
 
-        {/* Error Banner */}
-        {stats?.configured && stats.error && (
-          <div className="rounded-xl border border-[#E22B23] bg-[#E22B23]/10 p-4 text-sm theme-heading">
-            {stats.error}
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+            <div className="rounded-lg border border-white/15 bg-[#0B1938]/70 p-3.5">
+              <p className="type-mono text-[0.62rem] uppercase text-[#E8EE26]">Tracker Config</p>
+              <p className="type-body text-sm font-semibold mt-1">
+                {trackerConfigured ? 'VITE_UMAMI_WEBSITE_ID Set' : 'Awaiting VITE_UMAMI_WEBSITE_ID'}
+              </p>
+            </div>
+            <div className="rounded-lg border border-white/15 bg-[#0B1938]/70 p-3.5">
+              <p className="type-mono text-[0.62rem] uppercase text-[#E8EE26]">This Browser Consent</p>
+              <p className="type-body text-sm font-semibold mt-1 capitalize">
+                {visitorConsent ?? 'Not Yet Chosen'}
+              </p>
+            </div>
+            <div className="rounded-lg border border-white/15 bg-[#0B1938]/70 p-3.5">
+              <p className="type-mono text-[0.62rem] uppercase text-[#E8EE26]">Events Wired</p>
+              <p className="type-body text-sm font-semibold mt-1">
+                {TRACKED_EVENTS.length} Custom Events Active
+              </p>
+            </div>
           </div>
-        )}
+        </section>
 
-        {/* KPI Cards */}
-        {(activeTab === 'overview' || activeTab === 'projects' || activeTab === 'contacts') && (
-          <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
-            {[
-              {
-                label: 'Total Visitors',
-                value: summary ? String(summary.totalVisitors) : '—',
-                icon: Users,
-                accent: '#E8EE26',
-              },
-              {
-                label: 'Unique Visitors',
-                value: summary ? String(summary.uniqueVisitors) : '—',
-                icon: Activity,
-                accent: '#38BDF8',
-              },
-              {
-                label: 'Total Page Views',
-                value: summary ? String(summary.totalPageViews) : '—',
-                icon: BarChart3,
-                accent: '#E22B23',
-              },
-              {
-                label: 'Resume Clicks',
-                value: summary ? String(summary.resumeClicks) : '—',
-                icon: FileText,
-                accent: '#4ADE80',
-              },
-              {
-                label: 'WhatsApp Clicks',
-                value: summary ? String(summary.whatsappClicks) : '—',
-                icon: MessageSquare,
-                accent: '#25D366',
-              },
-              {
-                label: 'Email Clicks',
-                value: summary ? String(summary.emailClicks) : '—',
-                icon: Mail,
-                accent: '#E8EE26',
-              },
-              {
-                label: 'Top Project',
-                value: topProject ? `${topProject.name} (${topProject.total})` : '—',
-                icon: ExternalLink,
-                accent: '#38BDF8',
-              },
-              {
-                label: 'Top Contact Method',
-                value: topContact ? `${topContact.label} (${topContact.count})` : '—',
-                icon: MessageSquare,
-                accent: '#25D366',
-              },
-            ].map((kpi) => {
-              const Icon = kpi.icon;
-              return (
-                <div
-                  key={kpi.label}
-                  className="rounded-xl border theme-border theme-surface p-5 space-y-2.5"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="type-mono text-[0.66rem] uppercase theme-muted">
-                      {kpi.label}
-                    </span>
-                    <Icon className="w-4 h-4 shrink-0" style={{ color: kpi.accent }} />
-                  </div>
-                  <p className="type-display text-3xl theme-heading leading-tight break-words">
-                    {kpi.value}
-                  </p>
-                </div>
-              );
-            })}
-          </section>
-        )}
-
-        {/* Visitor Trends SVG Chart */}
+        {/* Overview Tab */}
         {activeTab === 'overview' && (
           <section className="rounded-xl border theme-border theme-surface p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 className="type-display text-2xl theme-heading">VISITOR TRENDS OVER TIME</h2>
-              <span className="type-mono text-[0.66rem] uppercase theme-muted">
-                Page Views &amp; Sessions
+              <h2 className="type-display text-2xl theme-heading leading-[1.12]">
+                ACTIVE EVENT INSTRUMENTATION
+              </h2>
+              <span className="type-mono text-[0.64rem] uppercase theme-muted">
+                Sent to Umami Cloud on Visitor Consent
               </span>
             </div>
-            <TrendSvgChart pageviews={pageviews} visitors={visitors} />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {TRACKED_EVENTS.map((item) => (
+                <div
+                  key={item.event}
+                  className="rounded-lg border theme-border p-3.5 flex items-start gap-3"
+                >
+                  <CheckCircle2 className="w-4 h-4 text-[#25D366] shrink-0 mt-0.5" />
+                  <div className="min-w-0">
+                    <code className="type-mono text-xs text-[#E22B23] break-all">{item.event}</code>
+                    <p className="type-body text-xs theme-muted mt-0.5">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </section>
         )}
 
-        {/* Project Engagement + Contact Channel Charts */}
-        {(activeTab === 'overview' || activeTab === 'projects' || activeTab === 'contacts') && (
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {(activeTab === 'overview' || activeTab === 'projects') && (
-              <section className="rounded-xl border theme-border theme-surface p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="type-display text-2xl theme-heading">PROJECT ENGAGEMENT</h2>
-                  <span className="type-mono text-[0.64rem] uppercase theme-muted">
-                    Live Demo vs GitHub
-                  </span>
-                </div>
-                {projects.length === 0 ? (
-                  <p className="type-body text-sm theme-muted py-6">
-                    No project click events recorded in this date window yet.
-                  </p>
-                ) : (
-                  <div className="space-y-4">
-                    {projects.map((p) => {
-                      const maxTotal = Math.max(...projects.map((x) => x.total), 1);
-                      const pct = Math.round((p.total / maxTotal) * 100);
-                      return (
-                        <div key={p.name} className="space-y-1.5">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-semibold theme-heading">{p.name}</span>
-                            <span className="type-mono theme-muted">
-                              {p.liveDemo} Demo · {p.github} GitHub
-                            </span>
-                          </div>
-                          <div className="h-2.5 w-full rounded-full bg-black/15 dark:bg-white/10 overflow-hidden">
-                            <div
-                              className="h-full rounded-full bg-[#E22B23]"
-                              style={{ width: `${pct}%` }}
-                            />
-                          </div>
-                        </div>
-                      );
-                    })}
+        {/* Projects Tab */}
+        {activeTab === 'projects' && (
+          <section className="rounded-xl border theme-border theme-surface p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="type-display text-2xl theme-heading leading-[1.12]">
+                TRACKED PROJECT IDENTIFIERS
+              </h2>
+              <span className="type-mono text-[0.64rem] uppercase theme-muted">
+                Filter by project_id in Umami Cloud
+              </span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {PROJECTS.map((proj) => (
+                <div key={proj.id} className="rounded-lg border theme-border p-4 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="type-display text-xl theme-heading">{proj.fullTitle}</h3>
+                    <code className="type-mono text-[0.66rem] px-2 py-0.5 rounded border theme-border text-[#E22B23]">
+                      {proj.id}
+                    </code>
                   </div>
-                )}
-              </section>
-            )}
-
-            {(activeTab === 'overview' || activeTab === 'contacts') && (
-              <section className="rounded-xl border theme-border theme-surface p-5 sm:p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <h2 className="type-display text-2xl theme-heading">CONTACT INTERACTIONS</h2>
-                  <span className="type-mono text-[0.64rem] uppercase theme-muted">
-                    Channel Breakdown
-                  </span>
-                </div>
-                {!summary ? (
-                  <p className="type-body text-sm theme-muted py-6">
-                    Connect Umami credentials to view contact channel clicks.
+                  <p className="type-body text-xs theme-muted">
+                    Tracks <code>project_live_demo_click</code> &amp;{' '}
+                    <code>project_github_click</code> with <code>project_name</code>.
                   </p>
-                ) : (
-                  <div className="space-y-3.5">
-                    {contactMethods.map((item) => {
-                      const maxVal = Math.max(...contactMethods.map((c) => c.count), 1);
-                      const pct = Math.round((item.count / maxVal) * 100);
-                      return (
-                        <div key={item.label} className="space-y-1">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-semibold theme-heading">{item.label}</span>
-                            <span className="type-mono theme-muted">{item.count}</span>
-                          </div>
-                          <div className="h-2.5 w-full rounded-full bg-black/15 dark:bg-white/10 overflow-hidden">
-                            <div
-                              className="h-full rounded-full transition-all"
-                              style={{ width: `${pct}%`, backgroundColor: item.color }}
-                            />
-                          </div>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
-              </section>
-            )}
-          </div>
+                </div>
+              ))}
+            </div>
+          </section>
         )}
 
-        {/* Setup & Privacy Guide Tab */}
+        {/* Contact Channels Tab */}
+        {activeTab === 'contacts' && (
+          <section className="rounded-xl border theme-border theme-surface p-5 sm:p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="type-display text-2xl theme-heading leading-[1.12]">
+                TRACKED CONTACT &amp; RECRUITER CHANNELS
+              </h2>
+              <span className="type-mono text-[0.64rem] uppercase theme-muted">
+                Filter by source in Umami Cloud
+              </span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {[
+                { name: 'WhatsApp', event: 'whatsapp_click', sources: 'hero, contact, floating_fab' },
+                { name: 'Email', event: 'email_click', sources: 'contact, contact_copy' },
+                { name: 'Phone', event: 'phone_click', sources: 'contact' },
+                { name: 'Contact Form', event: 'contact_form_submit', sources: 'inline_contact, contact_modal' },
+                { name: 'Resume', event: 'resume_download', sources: 'portfolio' },
+                { name: 'LinkedIn / GitHub / LeetCode', event: 'linkedin_click / github_profile_click / leetcode_click', sources: 'hero, contact, menu, github_section' },
+              ].map((ch) => (
+                <div key={ch.name} className="rounded-lg border theme-border p-4 space-y-1">
+                  <p className="font-semibold text-sm theme-heading">{ch.name}</p>
+                  <code className="block type-mono text-[0.66rem] text-[#E22B23] break-all">
+                    {ch.event}
+                  </code>
+                  <p className="type-mono text-[0.62rem] theme-muted uppercase">
+                    Sources: {ch.sources}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* Setup & Privacy Tab */}
         {activeTab === 'setup' && (
-          <section className="rounded-xl border theme-border theme-surface p-6 space-y-4">
-            <h2 className="type-display text-2xl theme-heading">
-              UMAMI + VERCEL ENVIRONMENT SETUP
+          <section className="rounded-xl border theme-border theme-surface p-5 sm:p-6 space-y-4">
+            <h2 className="type-display text-2xl theme-heading leading-[1.12]">
+              UMAMI FREE PLAN SETUP ON VERCEL
             </h2>
             <ol className="list-decimal list-inside space-y-2 type-body text-sm theme-muted">
-              <li>Create a free website in Umami Cloud (or self-hosted Umami) and copy the Website UUID.</li>
-              <li>Generate an Umami API Key under Account → API Keys.</li>
+              <li>Sign in to Umami Cloud (Free Plan), add your portfolio domain, and copy the Website UUID.</li>
               <li>
-                Add <code>VITE_UMAMI_WEBSITE_ID</code>, <code>VITE_UMAMI_SCRIPT_URL</code>,{' '}
-                <code>UMAMI_API_URL</code>, <code>UMAMI_API_KEY</code>,{' '}
-                <code>UMAMI_WEBSITE_ID</code>, <code>ANALYTICS_DASHBOARD_PASSWORD</code>, and{' '}
-                <code>ANALYTICS_SESSION_SECRET</code> in Vercel Project Settings → Environment Variables.
+                In Vercel Project Settings → Environment Variables, set only:
+                <ul className="list-disc list-inside pl-5 pt-1 space-y-1 type-mono text-xs">
+                  <li>VITE_UMAMI_SCRIPT_URL=https://cloud.umami.is/script.js</li>
+                  <li>VITE_UMAMI_WEBSITE_ID=&lt;your-website-uuid&gt;</li>
+                  <li>ANALYTICS_DASHBOARD_PASSWORD=&lt;your-private-dashboard-passcode&gt;</li>
+                  <li>ANALYTICS_SESSION_SECRET=&lt;random-32+-char-secret&gt;</li>
+                </ul>
               </li>
-              <li>Redeploy on Vercel. Tracking starts automatically once a visitor accepts the privacy prompt.</li>
+              <li>Redeploy on Vercel. No API key or paid plan is required.</li>
             </ol>
           </section>
         )}
       </main>
-    </div>
-  );
-}
-
-function TrendSvgChart({
-  pageviews,
-  visitors,
-}: {
-  pageviews: TrendPoint[];
-  visitors: TrendPoint[];
-}) {
-  if (!pageviews.length && !visitors.length) {
-    return (
-      <p className="type-body text-sm theme-muted py-10 text-center">
-        No time-series visitor points available for this date range yet.
-      </p>
-    );
-  }
-
-  const points = pageviews.length ? pageviews : visitors;
-  const maxY = Math.max(...points.map((p) => p.y), ...visitors.map((v) => v.y), 1);
-  const w = 720;
-  const h = 210;
-  const pad = 24;
-
-  const toCoords = (arr: TrendPoint[]) =>
-    arr.map((pt, idx) => {
-      const x =
-        arr.length === 1
-          ? w / 2
-          : pad + (idx / (arr.length - 1)) * (w - pad * 2);
-      const y = h - pad - (pt.y / maxY) * (h - pad * 2);
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    });
-
-  const pvLine = toCoords(pageviews).join(' ');
-  const visLine = toCoords(visitors).join(' ');
-
-  return (
-    <div className="w-full overflow-x-auto">
-      <svg
-        viewBox={`0 0 ${w} ${h}`}
-        className="w-full h-52 min-w-[320px]"
-        role="img"
-        aria-label="Visitor trends chart"
-      >
-        <line
-          x1={pad}
-          y1={h - pad}
-          x2={w - pad}
-          y2={h - pad}
-          stroke="currentColor"
-          strokeOpacity="0.2"
-        />
-        {pvLine && (
-          <polyline
-            fill="none"
-            stroke="#E22B23"
-            strokeWidth="3"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            points={pvLine}
-          />
-        )}
-        {visLine && (
-          <polyline
-            fill="none"
-            stroke="#25D366"
-            strokeWidth="2.5"
-            strokeDasharray="5 4"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            points={visLine}
-          />
-        )}
-      </svg>
-      <div className="flex items-center gap-6 type-mono text-[0.66rem] uppercase theme-muted pt-1">
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-0.5 bg-[#E22B23] inline-block" /> Page Views
-        </span>
-        <span className="inline-flex items-center gap-1.5">
-          <span className="w-3 h-0.5 bg-[#25D366] inline-block" /> Visitors
-        </span>
-      </div>
     </div>
   );
 }
