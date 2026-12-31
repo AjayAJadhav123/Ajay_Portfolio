@@ -10,12 +10,14 @@ import {
   Check,
   Clock,
   Copy,
+  Cpu,
   Download,
   ExternalLink,
   Eye,
   FileText,
   Github,
   Instagram,
+  Layers,
   Linkedin,
   Mail,
   MapPin,
@@ -26,10 +28,10 @@ import {
   Wallet,
 } from 'lucide-react';
 import {
-  ACHIEVEMENT,
   CERTIFICATIONS,
   CHAPTERS,
   CURRENT_INTERNSHIP,
+  ENGINEERING_PILLARS,
   EXPERIENCE,
   PROFILE,
   PROJECTS,
@@ -135,6 +137,7 @@ export default function App() {
   });
 
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [activePillarId, setActivePillarId] = useState<string>(ENGINEERING_PILLARS[0].id);
   const [contactOpen, setContactOpen] = useState(false);
   const [contactTopic, setContactTopic] = useState('');
   const [resumeOpen, setResumeOpen] = useState(false);
@@ -386,26 +389,6 @@ export default function App() {
           }
         );
       });
-
-      /* Recognition monolith subtle parallax */
-      const potySection = document.querySelector<HTMLElement>('[data-poty-section]');
-      if (potySection) {
-        gsap.fromTo(
-          '[data-poty-sculpt]',
-          { yPercent: 7, rotate: -1.5 },
-          {
-            yPercent: -7,
-            rotate: 1.5,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: potySection,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
-            },
-          }
-        );
-      }
     }, rootRef);
 
     const refreshId = window.setTimeout(() => ScrollTrigger.refresh(), 320);
@@ -1264,77 +1247,162 @@ export default function App() {
 
           <TornEdge topColor="#E22B23" bottomColor={creamTearHex} flip />
 
-          {/* Build for Bharat '26 Recognition Sculpture */}
+          {/* Unique Engineering Playbook & System Architecture Section */}
           <section
+            id="architecture"
             data-theme="cream"
-            data-poty-section
-            className="relative theme-canvas px-5 md:px-10 lg:px-14 py-20 md:py-28 overflow-hidden"
+            className="relative theme-canvas px-4 sm:px-6 md:px-10 lg:px-14 py-20 md:py-28 overflow-x-clip border-b theme-border"
           >
-            <div className="max-w-[1440px] mx-auto">
-              <div className="relative min-h-[48vh] md:min-h-[68vh] flex flex-col lg:flex-row items-center justify-center">
-                <div className="lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2 z-20 text-center lg:text-left mb-6 lg:mb-0 pointer-events-none select-none lg:max-w-[30%]">
-                  <p className="type-accent text-xl md:text-2xl theme-heading mb-2">
-                    {ACHIEVEMENT.badge}
-                  </p>
-                  {ACHIEVEMENT.headlineLeft.map((line) => (
-                    <span
-                      key={line}
-                      className="block type-display text-[#E22B23] text-[clamp(3.2rem,6.4vw,6.4rem)] leading-[0.84]"
-                    >
-                      {line}
-                    </span>
-                  ))}
+            <div className="max-w-[1440px] mx-auto space-y-12">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b theme-border pb-6">
+                <div>
+                  <span className="inline-flex items-center gap-2 type-accent text-xl md:text-2xl text-[#E22B23]">
+                    <Layers className="w-5 h-5" /> Engineering Playbook
+                  </span>
+                  <h2 className="type-display type-120 theme-heading mt-1 optical-trim">
+                    HOW I ENGINEER SYSTEMS
+                  </h2>
                 </div>
-
-                <div
-                  data-poty-sculpt
-                  className="relative z-10 w-[68vw] sm:w-[40vw] md:w-[30vw] max-w-[380px] aspect-[3/4] mx-auto"
-                  style={{ backgroundColor: colorScheme === 'dark' ? '#0B0D12' : '#ECE8DC' }}
-                >
-                  <img
-                    src="/images/recognition-art.webp"
-                    width={864}
-                    height={1152}
-                    alt="Sculptural polyhedron representing Build for Bharat 2026 National Innovation Hackathon"
-                    loading="lazy"
-                    decoding="async"
-                    className={`w-full h-full object-contain ${
-                      colorScheme === 'dark' ? 'rounded-sm opacity-95' : 'mix-blend-multiply'
-                    }`}
-                    style={
-                      colorScheme === 'light'
-                        ? {
-                            WebkitMaskImage:
-                              'radial-gradient(ellipse 62% 62% at 50% 50%, black 50%, transparent 88%)',
-                            maskImage:
-                              'radial-gradient(ellipse 62% 62% at 50% 50%, black 50%, transparent 88%)',
-                          }
-                        : undefined
-                    }
-                  />
-                </div>
-
-                <div className="lg:absolute lg:right-0 lg:top-1/2 lg:-translate-y-1/2 z-20 text-center lg:text-right mt-6 lg:mt-0 pointer-events-none select-none lg:max-w-[30%]">
-                  {ACHIEVEMENT.headlineRight.map((line) => (
-                    <span
-                      key={line}
-                      className="block type-display text-[#E22B23] text-[clamp(3.2rem,6.4vw,6.4rem)] leading-[0.84]"
-                    >
-                      {line}
-                    </span>
-                  ))}
-                  <p className="type-accent text-xl md:text-2xl theme-heading mt-2">
-                    {ACHIEVEMENT.sublabel}
-                  </p>
-                </div>
+                <p className="type-body text-sm sm:text-base theme-muted max-w-[46ch]">
+                  Core architectural principles applied across my production builds—from concurrent
+                  Socket.IO locks and verified payment webhooks to Gemini AI document workflows.
+                </p>
               </div>
 
-              <p
-                data-reveal-block
-                className="mt-8 type-body text-base md:text-lg theme-muted text-center max-w-[58ch] mx-auto"
-              >
-                {ACHIEVEMENT.description}
-              </p>
+              {/* Interactive Pillar Selector + Detailed Spotlight + 4-Card Matrix */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+                {/* Left Interactive Pillar Tabs */}
+                <div className="lg:col-span-5 flex flex-col gap-3" data-reveal-block>
+                  {ENGINEERING_PILLARS.map((pillar) => {
+                    const isSelected = pillar.id === activePillarId;
+                    return (
+                      <button
+                        key={pillar.id}
+                        type="button"
+                        onClick={() => {
+                          ambientAudio.tick();
+                          setActivePillarId(pillar.id);
+                        }}
+                        className={`w-full text-left rounded-xl p-4 sm:p-5 border transition-all duration-300 cursor-pointer flex items-start justify-between gap-4 ${
+                          isSelected
+                            ? 'bg-[#102E6A] text-[#ECE8DC] border-[#E8EE26] shadow-[0_14px_34px_rgba(16,46,106,0.18)]'
+                            : 'theme-surface theme-border hover:border-[#E22B23]'
+                        }`}
+                      >
+                        <div className="space-y-1 min-w-0">
+                          <span
+                            className={`type-mono text-[0.65rem] uppercase ${
+                              isSelected ? 'text-[#E8EE26]' : 'text-[#E22B23]'
+                            }`}
+                          >
+                            {pillar.index} · {pillar.projectRef}
+                          </span>
+                          <h3
+                            className={`type-display text-2xl sm:text-3xl leading-[0.94] ${
+                              isSelected ? 'text-[#E8EE26]' : 'theme-heading'
+                            }`}
+                          >
+                            {pillar.title}
+                          </h3>
+                          <p
+                            className={`type-body text-xs sm:text-sm ${
+                              isSelected ? 'text-[#ECE8DC]/85' : 'theme-muted'
+                            }`}
+                          >
+                            {pillar.subtitle}
+                          </p>
+                        </div>
+                        <ArrowUpRight
+                          className={`w-5 h-5 shrink-0 mt-1 transition-transform ${
+                            isSelected ? 'text-[#E8EE26] translate-x-0.5 -translate-y-0.5' : 'theme-muted'
+                          }`}
+                        />
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Right Active Architectural Breakdown Card */}
+                <div className="lg:col-span-7" data-reveal-block>
+                  {(() => {
+                    const active =
+                      ENGINEERING_PILLARS.find((p) => p.id === activePillarId) ??
+                      ENGINEERING_PILLARS[0];
+                    return (
+                      <div
+                        key={active.id}
+                        className="rounded-2xl border-2 border-[#102E6A] bg-[#111318] text-[#ECE8DC] p-6 sm:p-8 lg:p-10 space-y-6 shadow-[0_24px_60px_rgba(16,46,106,0.14)]"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#ECE8DC]/15">
+                          <span className="inline-flex items-center gap-2 type-mono text-xs uppercase text-[#E8EE26]">
+                            <Cpu className="w-4 h-4" /> Pillar {active.index} · {active.projectRef}
+                          </span>
+                          <span className="type-mono text-[0.65rem] uppercase text-[#ECE8DC]/60">
+                            Verified Implementation
+                          </span>
+                        </div>
+
+                        <div className="space-y-3">
+                          <h3 className="type-display text-3xl sm:text-5xl text-[#E8EE26] leading-[0.9] break-words">
+                            {active.title}
+                          </h3>
+                          <p className="type-body text-base sm:text-lg text-[#ECE8DC]/90 leading-relaxed">
+                            {active.summary}
+                          </p>
+                        </div>
+
+                        <div className="space-y-3 pt-1">
+                          <p className="type-mono text-[0.68rem] uppercase text-[#E22B23]">
+                            Implementation Patterns
+                          </p>
+                          <ul className="space-y-2.5 border-l-2 border-[#E8EE26] pl-4 sm:pl-5">
+                            {active.patterns.map((pattern) => (
+                              <li
+                                key={pattern}
+                                className="type-body text-sm sm:text-base text-[#ECE8DC]/92"
+                              >
+                                {pattern}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+
+                        <div className="pt-2 flex flex-wrap gap-2">
+                          {active.stack.map((item) => (
+                            <span
+                              key={item}
+                              className="type-mono text-[0.68rem] uppercase px-3 py-1 rounded-md border border-[#E8EE26]/50 text-[#E8EE26] bg-[#181B22]"
+                            >
+                              {item}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="pt-4 border-t border-[#ECE8DC]/15 flex flex-wrap items-center justify-between gap-4">
+                          <a
+                            href={PROFILE.links.leetcode}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 type-nav text-xs text-[#ECE8DC] hover:text-[#E8EE26] transition-colors"
+                          >
+                            <LeetCodeIcon className="w-4 h-4 text-[#E8EE26]" />
+                            DSA &amp; Problem Solving on LeetCode ↗
+                          </a>
+                          <a
+                            href={PROFILE.links.github}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 type-nav text-xs text-[#E8EE26] hover:underline underline-offset-4"
+                          >
+                            <Github className="w-4 h-4" />
+                            Inspect Code on GitHub ↗
+                          </a>
+                        </div>
+                      </div>
+                    );
+                  })()}
+                </div>
+              </div>
             </div>
           </section>
 

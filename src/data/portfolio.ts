@@ -645,11 +645,76 @@ export const GITHUB_VERIFIED = {
   ] as GitHubHighlightRepo[],
 };
 
-export const ACHIEVEMENT = {
-  badge: 'Hackathon Achievement',
-  headlineLeft: ['ROUND 1', 'QUALIFIED'],
-  headlineRight: ['BUILD', 'FOR', "BHARAT '26"],
-  sublabel: 'National Innovation Hackathon',
-  description:
-    'Qualified Round 1 at the Build for Bharat 2026 National Innovation Hackathon — applying full-stack architecture and AI engineering to solve high-impact real-world problems.',
-} as const;
+export interface EngineeringPillar {
+  id: string;
+  index: string;
+  title: string;
+  subtitle: string;
+  projectRef: string;
+  summary: string;
+  patterns: string[];
+  stack: string[];
+}
+
+export const ENGINEERING_PILLARS: EngineeringPillar[] = [
+  {
+    id: 'realtime',
+    index: '01',
+    title: 'Real-Time & Concurrency',
+    subtitle: 'Preventing race conditions & syncing live state across clients',
+    projectRef: 'QuickShow & Apna Video Call',
+    summary:
+      'Designed stateful multi-user rooms where concurrent actions stay deterministic—combining Socket.IO atomic server-side seat locks with WebRTC peer media signaling and TURN/STUN relays.',
+    patterns: [
+      'Server-side seat locking with TTL expiry to prevent double-booking',
+      'WebRTC peer negotiation with TURN/STUN traversal & Socket.IO rooms',
+      'Host approval, waiting rooms, raise-hand queue & live reactions',
+    ],
+    stack: ['WebRTC', 'Socket.IO', 'Node.js', 'TURN/STUN'],
+  },
+  {
+    id: 'payments',
+    index: '02',
+    title: 'Server-First Payment Integrity',
+    subtitle: 'Never trusting client prices or unverified checkout callbacks',
+    projectRef: 'HomelyHub & QuickShow',
+    summary:
+      'Built production Cashfree payment lifecycles where order amounts are calculated strictly on the server and booking confirmation occurs only after cryptographic webhook verification.',
+    patterns: [
+      'Server-side price validation before generating Cashfree payment orders',
+      'Cryptographic webhook signature verification & idempotent state updates',
+      'JWT + Clerk RBAC protection with API rate limiting',
+    ],
+    stack: ['Cashfree API', 'Webhooks', 'Express.js', 'JWT / Clerk'],
+  },
+  {
+    id: 'ai-pipelines',
+    index: '03',
+    title: 'Applied AI & Document Pipelines',
+    subtitle: 'Turning unstructured PDFs & conversations into structured outputs',
+    projectRef: 'LegalAI, Apna Video Call & QuickShow',
+    summary:
+      'Integrated Google Gemini 2.5 Flash and OpenAI APIs directly into backend REST workflows—extracting chronological medical/legal timelines from raw PDFs and powering real-time meeting assistants.',
+    patterns: [
+      'PyMuPDF document ingestion converting raw filings into SQLite records',
+      'Gemini 2.5 Flash structured prompt workflows for MACT legal drafting',
+      'Live meeting transcription, AI assistant & personalized movie discovery',
+    ],
+    stack: ['Gemini 2.5 Flash', 'OpenAI API', 'Django REST', 'PyMuPDF'],
+  },
+  {
+    id: 'core-cs',
+    index: '04',
+    title: 'Core CS & DSA Foundations',
+    subtitle: 'Writing maintainable backend schemas and algorithmic problem solving',
+    projectRef: 'B.Tech CSD · LeetCode & GitHub',
+    summary:
+      'Applying Data Structures & Algorithms with Java alongside relational/NoSQL database modeling, Operating Systems, and Computer Networks to keep full-stack applications predictable under load.',
+    patterns: [
+      'Data Structures & Algorithms practice in Java on LeetCode',
+      'Indexed MongoDB Atlas & SQLite schemas for multi-parameter filtering',
+      'Decoupled frontend/backend deployments across Vercel & Render',
+    ],
+    stack: ['Java & DSA', 'DBMS', 'MongoDB', 'SQLite'],
+  },
+];
