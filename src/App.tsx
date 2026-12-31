@@ -1636,14 +1636,34 @@ export default function App() {
 
           <div
             data-footer-title-trigger
-            className="relative z-10 max-w-[1440px] w-full mx-auto text-center"
+            className="relative z-10 max-w-[1440px] w-full mx-auto text-center space-y-4"
           >
-            <p className="type-accent text-xl md:text-3xl text-[#ECE8DC] mb-2">
-              {PROFILE.expectedGrad} · {PROFILE.shortLocation}
+            <p className="type-accent text-xl sm:text-2xl md:text-3xl text-[#ECE8DC]">
+              Open for Software Engineering &amp; AI Roles · {PROFILE.expectedGrad}
             </p>
-            <h2 className="type-display text-[clamp(3.2rem,11vw,9.8rem)] text-[#E8EE26] leading-[0.84]">
-              <SplitChars text="AJAY JADHAV" trigger="footer" />
+            <h2 className="type-display text-[clamp(2.6rem,9.2vw,8.6rem)] text-[#E8EE26] leading-[0.86]">
+              <SplitChars text="ENGINEERED TO SCALE" trigger="footer" />
             </h2>
+            <p className="type-body text-sm sm:text-base md:text-lg text-[#ECE8DC]/90 max-w-[54ch] mx-auto pt-1 drop-shadow-[0_2px_10px_rgba(16,46,106,0.45)]">
+              Turning full-stack architectures, real-time WebRTC &amp; Socket.IO engines, and
+              Generative AI workflows into reliable software products.
+            </p>
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={handleResumeAction}
+                className="inline-flex items-center gap-2 bg-[#E8EE26] text-[#111111] px-4 py-2.5 min-h-[42px] type-nav text-xs font-bold hover:bg-[#ECE8DC] transition-colors cursor-pointer"
+              >
+                <FileText className="w-3.5 h-3.5" /> VIEW RESUME
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavigate('#top')}
+                className="inline-flex items-center gap-1.5 border border-[#ECE8DC]/55 bg-[#102E6A]/45 text-[#ECE8DC] px-4 py-2.5 min-h-[42px] type-nav text-xs hover:border-[#E8EE26] hover:text-[#E8EE26] transition-colors cursor-pointer"
+              >
+                BACK TO TOP ↑
+              </button>
+            </div>
           </div>
 
           <div className="relative z-10 max-w-[1440px] w-full mx-auto pt-20 md:pt-28">
