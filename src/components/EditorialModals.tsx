@@ -488,12 +488,16 @@ export function ResumeDialog({
               {PROFILE.email} | {PROFILE.phone} | {PROFILE.location}
             </p>
             <p className="text-xs text-[#102E6A] mt-1">
-              <a href={PROFILE.links.github} target="_blank" rel="noreferrer" className="underline">
+              <a href={PROFILE.links.github} target="_blank" rel="noopener noreferrer" className="underline">
                 GitHub
               </a>{' '}
               |{' '}
-              <a href={PROFILE.links.linkedin} target="_blank" rel="noreferrer" className="underline">
+              <a href={PROFILE.links.linkedin} target="_blank" rel="noopener noreferrer" className="underline">
                 LinkedIn
+              </a>{' '}
+              |{' '}
+              <a href={PROFILE.links.leetcode} target="_blank" rel="noopener noreferrer" className="underline">
+                LeetCode
               </a>
             </p>
           </header>

@@ -11,7 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { PROFILE, type ColorScheme, type ThemeMode } from '../data/portfolio';
-import { MonogramAJ } from './EditorialPrimitives';
+import { LeetCodeIcon, MonogramAJ } from './EditorialPrimitives';
 import { ambientAudio } from '../utils/ambientAudio';
 
 interface NavigationProps {
@@ -279,7 +279,7 @@ export function Navigation({
               <a
                 href={PROFILE.links.github}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-[#E8EE26] transition-colors"
               >
                 <Github className="w-4 h-4" /> GitHub
@@ -287,15 +287,23 @@ export function Navigation({
               <a
                 href={PROFILE.links.linkedin}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-[#E8EE26] transition-colors"
               >
                 <Linkedin className="w-4 h-4" /> LinkedIn
               </a>
               <a
+                href={PROFILE.links.leetcode}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-[#E8EE26] transition-colors"
+              >
+                <LeetCodeIcon className="w-4 h-4" /> LeetCode
+              </a>
+              <a
                 href={PROFILE.links.instagram}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 hover:text-[#E8EE26] transition-colors"
               >
                 <Instagram className="w-4 h-4" /> Instagram

@@ -112,6 +112,7 @@ export const PROFILE = {
   links: {
     github: 'https://github.com/AjayAJadhav123',
     linkedin: 'https://www.linkedin.com/in/ajay-jadhav-287297333',
+    leetcode: 'https://leetcode.com/u/ajayjadhav0/',
     instagram: 'https://www.instagram.com/ajay_jadhav_patil_96k',
   },
 } as const;

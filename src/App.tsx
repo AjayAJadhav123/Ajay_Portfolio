@@ -41,6 +41,7 @@ import { Preloader } from './components/Preloader';
 import { Navigation } from './components/Navigation';
 import {
   BracketButton,
+  LeetCodeIcon,
   MonogramAJ,
   SplitChars,
   SplitWords,
@@ -333,25 +334,6 @@ export default function App() {
         );
       }
 
-      /* Reveal blocks */
-      gsap.utils.toArray<HTMLElement>('[data-reveal-block]').forEach((el) => {
-        gsap.fromTo(
-          el,
-          { y: 24, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.55,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 96%',
-              once: true,
-            },
-          }
-        );
-      });
-
       /* Subtle GPU-composited Hero background layer parallax */
       const heroStage = document.querySelector<HTMLElement>('[data-hero-stage]');
       if (heroStage) {
@@ -443,17 +425,27 @@ export default function App() {
     };
   }, []);
 
-  /* Mobile-friendly IntersectionObserver scroll/entry reveals for Hero elements */
+  /* Unified Mobile-First IntersectionObserver Scroll Reveals (Hero + All Sections) with Failsafe */
   useEffect(() => {
     if (!entered) return;
     window.setTimeout(() => ScrollTrigger.refresh(), 140);
 
-    const targets = Array.from(document.querySelectorAll<HTMLElement>('.hero-reveal'));
-    if (!targets.length) return;
+    const heroTargets = Array.from(document.querySelectorAll<HTMLElement>('.hero-reveal'));
+    const sectionTargets = Array.from(
+      document.querySelectorAll<HTMLElement>('[data-reveal-block]')
+    );
+
+    sectionTargets.forEach((el, idx) => {
+      el.classList.add('scroll-reveal');
+      el.style.setProperty('--stagger-delay', `${(idx % 3) * 70}ms`);
+    });
+
+    const allTargets = [...heroTargets, ...sectionTargets];
+    if (!allTargets.length) return;
 
     const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-      targets.forEach((el) => el.classList.add('is-visible'));
+      allTargets.forEach((el) => el.classList.add('is-visible'));
       return;
     }
 
@@ -466,11 +458,20 @@ export default function App() {
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -20px 0px' }
     );
 
-    targets.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    allTargets.forEach((el) => observer.observe(el));
+
+    // Safety fallback: never leave content hidden if an intersection event is missed
+    const safetyTimer = window.setTimeout(() => {
+      heroTargets.forEach((el) => el.classList.add('is-visible'));
+    }, 1400);
+
+    return () => {
+      observer.disconnect();
+      clearTimeout(safetyTimer);
+    };
   }, [entered]);
 
   const creamTearHex = colorScheme === 'dark' ? '#0B0D12' : '#ECE8DC';
@@ -526,34 +527,54 @@ export default function App() {
 
           <div className="relative z-10 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Primary Introduction */}
-            <div className="lg:col-span-7 space-y-5 sm:space-y-6">
-              {/* Availability Badge */}
+            <div className="lg:col-span-8 space-y-5 sm:space-y-6">
+              {/* Author Attribution + Availability Badge */}
               <div
-                className="hero-reveal inline-flex max-w-full items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#4ADE80]/45 bg-[#0B1938]/75 backdrop-blur-sm"
+                className="hero-reveal flex flex-wrap items-center gap-3"
                 style={{ ['--reveal-delay' as string]: '40ms' }}
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-[#4ADE80] status-dot-pulse shrink-0" />
-                <span className="type-mono text-[0.68rem] sm:text-xs text-[#ECE8DC] tracking-wide">
-                  Available for Opportunities
+                <div className="inline-flex max-w-full items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#4ADE80]/45 bg-[#0B1938]/75 backdrop-blur-sm">
+                  <span className="w-2.5 h-2.5 rounded-full bg-[#4ADE80] status-dot-pulse shrink-0" />
+                  <span className="type-mono text-[0.68rem] sm:text-xs text-[#ECE8DC] tracking-wide">
+                    Available for Opportunities
+                  </span>
+                </div>
+                <span className="type-mono text-[0.68rem] uppercase tracking-[0.16em] text-[#ECE8DC]/75">
+                  {PROFILE.fullName} · {PROFILE.shortLocation}
                 </span>
               </div>
 
-              {/* Bold Modern Name & Professional Title */}
+              {/* Creative Oversized Editorial Typography */}
               <div
-                className="hero-reveal space-y-2.5"
+                className="hero-reveal space-y-3"
                 style={{ ['--reveal-delay' as string]: '110ms' }}
               >
-                <h1 className="type-display text-[#E8EE26] text-[clamp(3.3rem,10.5vw,8.4rem)] leading-[0.84] tracking-[-0.025em] break-words">
-                  AJAY <span className="text-[#ECE8DC]">JADHAV</span>
+                <h1 className="type-display leading-[0.84] tracking-[-0.025em] break-words">
+                  <span className="block text-[clamp(2.85rem,8.4vw,6.8rem)]">
+                    <span className="text-[#E8EE26]">BUILDING</span>{' '}
+                    <span className="font-normal italic font-serif lowercase text-[#ECE8DC] tracking-normal">
+                      ideas.
+                    </span>
+                  </span>
+                  <span className="block md:pl-10 lg:pl-14 text-[clamp(2.65rem,7.8vw,6.4rem)] mt-1">
+                    <span className="hero-gradient-text">ENGINEERING</span>{' '}
+                    <span className="text-[#ECE8DC] underline decoration-[#E22B23] decoration-4 underline-offset-8">
+                      INTELLIGENCE.
+                    </span>
+                  </span>
                 </h1>
-                <p className="type-accent text-2xl sm:text-3xl md:text-4xl text-[#ECE8DC] leading-tight">
-                  Full Stack Developer with AI
-                </p>
+
+                <div className="pt-2 flex flex-wrap items-center gap-3">
+                  <span className="h-[2px] w-8 bg-[#E8EE26] inline-block" aria-hidden="true" />
+                  <p className="type-mono text-xs sm:text-sm md:text-base font-medium tracking-[0.2em] uppercase text-[#E8EE26]">
+                    FULL STACK DEVELOPER + AI
+                  </p>
+                </div>
               </div>
 
               {/* Short Introduction */}
               <p
-                className="hero-reveal type-body text-base sm:text-lg md:text-xl text-[#ECE8DC]/88 max-w-[54ch] leading-[1.55]"
+                className="hero-reveal type-body text-base sm:text-lg md:text-xl text-[#ECE8DC]/88 max-w-[56ch] leading-[1.55]"
                 style={{ ['--reveal-delay' as string]: '180ms' }}
               >
                 Engineering scalable web applications and intelligent software across{' '}
@@ -587,16 +608,16 @@ export default function App() {
                 </button>
               </div>
 
-              {/* Social Links */}
+              {/* Social Links: GitHub, LinkedIn & LeetCode */}
               <div
-                className="hero-reveal flex flex-wrap items-center gap-5 pt-2 type-mono text-xs uppercase"
+                className="hero-reveal flex flex-wrap items-center gap-4 sm:gap-5 pt-2 type-mono text-xs uppercase"
                 style={{ ['--reveal-delay' as string]: '320ms' }}
               >
                 <a
                   href={PROFILE.links.github}
                   target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[40px] text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-colors"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 min-h-[40px] text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-all duration-200 hover:-translate-y-0.5"
                 >
                   <Github className="w-4 h-4" /> GitHub
                 </a>
@@ -604,17 +625,26 @@ export default function App() {
                 <a
                   href={PROFILE.links.linkedin}
                   target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-2 min-h-[40px] text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-colors"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 min-h-[40px] text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-all duration-200 hover:-translate-y-0.5"
                 >
                   <Linkedin className="w-4 h-4" /> LinkedIn
+                </a>
+                <span className="opacity-35" aria-hidden="true">·</span>
+                <a
+                  href={PROFILE.links.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 min-h-[40px] text-[#ECE8DC]/90 hover:text-[#E8EE26] transition-all duration-200 hover:-translate-y-0.5"
+                >
+                  <LeetCodeIcon className="w-4 h-4 text-[#E8EE26]" /> LeetCode
                 </a>
               </div>
             </div>
 
-            {/* Right Abstract Geometric Architectural Module (Zero Images) */}
+            {/* Right Architectural Focus Card with Portrait inside Orbital Ring */}
             <div
-              className="hero-reveal lg:col-span-5 flex justify-center lg:justify-end"
+              className="hero-reveal lg:col-span-4 flex justify-center lg:justify-end"
               style={{ ['--reveal-delay' as string]: '220ms' }}
             >
               <div className="relative w-full max-w-[440px] rounded-2xl border border-[#ECE8DC]/20 bg-[#0B1938]/70 backdrop-blur-md p-6 sm:p-8 overflow-hidden shadow-[0_24px_60px_rgba(7,16,38,0.45)] group hover:border-[#E8EE26]/60 transition-colors duration-300">
@@ -629,11 +659,19 @@ export default function App() {
                   <span className="text-[#E8EE26]">2026 / 2027</span>
                 </div>
 
-                {/* Centered animated orbital geometry + AJ Monogram */}
-                <div className="relative my-6 sm:my-8 flex items-center justify-center h-40 sm:h-48">
-                  <div className="hero-ring-spin absolute w-40 h-40 sm:w-48 sm:h-48 rounded-full border border-dashed border-[#E8EE26]/35" />
-                  <div className="absolute w-28 h-28 sm:w-34 sm:h-34 rounded-full border border-[#ECE8DC]/20" />
-                  <MonogramAJ className="relative z-10 w-16 h-16 sm:w-20 sm:h-20 text-[#E8EE26] transition-transform duration-500 group-hover:scale-110" />
+                {/* Centered animated orbital rings + circular portrait */}
+                <div className="relative my-6 sm:my-7 flex items-center justify-center h-44 sm:h-52">
+                  <div className="hero-ring-spin absolute w-44 h-44 sm:w-52 sm:h-52 rounded-full border border-dashed border-[#E8EE26]/45" />
+                  <div className="absolute w-36 h-36 sm:w-44 sm:h-44 rounded-full border border-[#ECE8DC]/25" />
+                  <div className="relative z-10 w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden border-2 border-[#E8EE26] shadow-[0_0_32px_rgba(232,238,38,0.22)] bg-[#102E6A] transition-transform duration-500 group-hover:scale-105">
+                    <img
+                      src="/images/ajay-portrait.webp"
+                      width={900}
+                      height={900}
+                      alt="Ajay Jadhav — Full Stack Developer with AI"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
                 </div>
 
                 {/* Core Domains Grid */}
@@ -1372,7 +1410,7 @@ export default function App() {
                 <a
                   href={PROFILE.links.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-[#ECE8DC]/45 px-4 py-2 type-nav hover:bg-[#E8EE26] hover:text-[#111111] hover:border-[#E8EE26] transition-colors"
                 >
                   <Github className="w-4 h-4" /> GitHub
@@ -1380,15 +1418,23 @@ export default function App() {
                 <a
                   href={PROFILE.links.linkedin}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-[#ECE8DC]/45 px-4 py-2 type-nav hover:bg-[#E8EE26] hover:text-[#111111] hover:border-[#E8EE26] transition-colors"
                 >
                   <Linkedin className="w-4 h-4" /> LinkedIn
                 </a>
                 <a
+                  href={PROFILE.links.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-[#ECE8DC]/45 px-4 py-2 type-nav hover:bg-[#E8EE26] hover:text-[#111111] hover:border-[#E8EE26] transition-colors"
+                >
+                  <LeetCodeIcon className="w-4 h-4" /> LeetCode
+                </a>
+                <a
                   href={PROFILE.links.instagram}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 border border-[#ECE8DC]/45 px-4 py-2 type-nav hover:bg-[#E8EE26] hover:text-[#111111] hover:border-[#E8EE26] transition-colors"
                 >
                   <Instagram className="w-4 h-4" /> Instagram
@@ -1568,7 +1614,7 @@ export default function App() {
                 <a
                   href={PROFILE.links.github}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="GitHub profile"
                   className="hover-dim-item w-10 h-10 border border-[#ECE8DC]/45 flex items-center justify-center hover:border-[#E8EE26] hover:text-[#E8EE26]"
                 >
@@ -1577,16 +1623,25 @@ export default function App() {
                 <a
                   href={PROFILE.links.linkedin}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="LinkedIn profile"
                   className="hover-dim-item w-10 h-10 border border-[#ECE8DC]/45 flex items-center justify-center hover:border-[#E8EE26] hover:text-[#E8EE26]"
                 >
                   <Linkedin className="w-4 h-4" />
                 </a>
                 <a
+                  href={PROFILE.links.leetcode}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LeetCode profile"
+                  className="hover-dim-item w-10 h-10 border border-[#ECE8DC]/45 flex items-center justify-center hover:border-[#E8EE26] hover:text-[#E8EE26]"
+                >
+                  <LeetCodeIcon className="w-4 h-4" />
+                </a>
+                <a
                   href={PROFILE.links.instagram}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   aria-label="Instagram profile"
                   className="hover-dim-item w-10 h-10 border border-[#ECE8DC]/45 flex items-center justify-center hover:border-[#E8EE26] hover:text-[#E8EE26]"
                 >

@@ -178,12 +178,36 @@ html[data-color-scheme='dark'] {
   transform: translate3d(0, 0, 0);
 }
 
+/* Unified IntersectionObserver scroll reveals across all sections (mobile-first) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.65s var(--ease-out-expo),
+    transform 0.65s var(--ease-out-expo);
+  transition-delay: var(--stagger-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-gradient-text {
+  background: linear-gradient(125deg, #E8EE26 0%, #ECE8DC 55%, #E8EE26 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-orb-drift,
   .hero-ring-spin {
     animation: none !important;
   }
-  .hero-reveal {
+  .hero-reveal,
+  .scroll-reveal {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
